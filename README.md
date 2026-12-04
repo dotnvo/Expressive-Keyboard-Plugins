@@ -14,14 +14,20 @@ Status: both pass the mock tests and have been tested on a phone.
 
 ## Installing a plugin
 
+Install by link. That's what lets the app update the plugin for you later.
+
 1. Long-press the plugin's **Download** link above and copy the link.
 2. In Expressive Keyboard, open **Settings → Plugins and mods** and tap **Import by link**, then paste it.
 3. The keyboard lists the permissions the plugin asks for. Check them before you enable it.
 4. For a skin, tap **Apply style** in the plugin's card.
 
 **Updating:** the app remembers the link a plugin came from. Tap **Check plugin updates** in **Settings → Plugins and
-mods** and it offers any plugin whose version has gone up. You can also save the file and import it **from a file** or
-**from the clipboard**; then importing a newer version with the same id replaces the old one.
+mods** and it offers any plugin whose version has gone up. After a new version is pushed, give GitHub about 5 minutes
+before checking, because it caches the file for that long.
+
+You can also save the file and import it **from a file** or **from the clipboard**, but then the app has no link to
+check, so you'll have to import each new version by hand. Don't delete a plugin to reinstall it: deleting also makes
+the app forget its link. Importing over it is enough.
 
 Each plugin's folder has a README with its settings, permissions and known issues, and a CHANGELOG.
 

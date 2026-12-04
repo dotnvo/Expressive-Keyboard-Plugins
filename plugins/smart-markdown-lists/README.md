@@ -38,6 +38,8 @@ These appear in the mod's card under **Settings → Plugins and mods**.
 
 ## Install
 
+Install by link, so the app can update it for you later.
+
 1. In Expressive Keyboard, go to **Settings → Plugins and mods** and tap **Import by link**.
 2. Paste this link:
    ```
@@ -49,7 +51,7 @@ These appear in the mod's card under **Settings → Plugins and mods**.
 
 Because it was installed by link, the app remembers where it came from. In **Settings → Plugins and mods**, tap
 **Check plugin updates**. It offers the new version whenever this file's version number goes up. There's no need to
-delete the old one first.
+delete the old one first. After a new version is pushed, give GitHub about 5 minutes before checking.
 
 If you installed from a file or the clipboard instead, either reinstall once by link, or import the new file the same
 way. It has the same id, so it replaces the old one.

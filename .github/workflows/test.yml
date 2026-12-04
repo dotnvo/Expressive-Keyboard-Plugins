@@ -1,8 +1,19 @@
 name: Test
 
+# Skip runs for changes that only touch docs, images or the license.
 on:
   push:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "**/screenshots/**"
+      - "LICENSE"
   pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "**/screenshots/**"
+      - "LICENSE"
 
 permissions:
   contents: read
