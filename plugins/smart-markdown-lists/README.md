@@ -1,0 +1,64 @@
+# Smart Markdown Lists
+
+A mod that makes Enter continue Markdown lists, the way a desktop Markdown editor does.
+
+| | |
+|---|---|
+| File | [`smart-markdown-lists.js`](smart-markdown-lists.js) ([raw download](smart-markdown-lists.js?raw=true)) |
+| id | `smart.markdown.lists` |
+| Version | 1.0 ([changelog](CHANGELOG.md)) |
+| Permissions | `read_text` |
+| Engine | Rhino (default) |
+| Status | Passes the mock tests. **Not yet tested on a real phone.** |
+
+## What it does
+
+- **Continues lists on Enter:** `-`, `*` and `+` bullets, `- [ ]` task checkboxes (a checked box gives a new
+  unchecked one), and numbered lists like `1.` and `1)`, counting up. Nested items keep their indentation.
+- **Ends lists:** Enter on an empty item ends the list, or moves a nested item one level out.
+- **Splits items:** Enter in the middle of an item splits it into two items.
+- **Quotes (optional):** can continue `>` quotes. Off by default.
+- **Leaves other text alone:** single-line fields, password fields and lines that aren't list items get a normal Enter.
+- **Toolbar buttons:** adds ⇤ Outdent and ⇥ Indent.
+
+## Settings
+
+These appear in the mod's card under **Settings → Plugins and mods**.
+
+| Setting | Default |
+|---|---|
+| Continue lists on Enter | on |
+| Continue task checkboxes | on |
+| Continue numbered lists | on |
+| Continue `>` blockquotes | off |
+| Enter on an empty indented item outdents it | on |
+| Indent with: Tab, 2 spaces or 4 spaces | Tab |
+| Indent / outdent buttons on the toolbar | on |
+| Only in these apps: comma-separated package names, such as `md.obsidian` | empty (all apps) |
+
+## Install
+
+1. On your phone, open the [raw file](smart-markdown-lists.js?raw=true).
+2. Either save it to the phone, or select all of the text and copy it.
+3. In Expressive Keyboard, go to **Settings → Plugins and mods** and import it **from a file** or **from the clipboard**.
+4. Review the permission request (`read_text` only) and enable the mod.
+
+To update, import the new version the same way. It has the same id, so it replaces the old one.
+
+## Permissions
+
+- `read_text`: reads the current line around the cursor, to see whether it is a list item. Nothing is stored or sent anywhere,
+  and the mod does not use the network.
+
+## Known issues and things to check on a device
+
+- Some apps handle Enter themselves (for example, a chat app that sends on Enter). The mod may not fire in those, or may
+  fight with the app.
+- The word being typed (the underlined composing text) is committed before the mod edits the line. It may behave oddly
+  if the keyboard is mid-word when Enter is pressed.
+
+If something goes wrong, open the mod's card and check **Script log** for errors.
+
+## Screenshots
+
+None yet. They will go in [`screenshots/`](screenshots/).

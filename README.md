@@ -1,0 +1,88 @@
+# Expressive Keyboard Plugins
+
+Plugins and mods for [Expressive Keyboard](https://github.com/kotlalipopus/Expressive-Keyboard), an open-source Android
+keyboard. This is an unofficial, community collection: it is not part of the Expressive Keyboard project.
+
+## Plugins
+
+| Plugin | What it does | Permissions | Download |
+|---|---|---|---|
+| [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
+
+Status: Smart Markdown Lists passes the mock tests but has not been tested on a real phone yet.
+
+## Installing a plugin
+
+1. On your phone, tap the plugin's **Download** link above. It opens the raw file.
+2. Save the file, or select all of the text and copy it.
+3. In Expressive Keyboard, open **Settings → Plugins and mods** and import it **from a file** or **from the clipboard**.
+4. The keyboard lists the permissions the plugin asks for. Check them before you enable it.
+
+Importing a newer version with the same id replaces the old one. Each plugin's folder has a README with its settings,
+permissions and known issues, and a CHANGELOG.
+
+## Repository layout
+
+```
+plugins/<name>/        one folder per plugin
+  <name>.js|.json|.zip the plugin file you import
+  README.md            install steps, settings, permissions, known issues
+  CHANGELOG.md
+  screenshots/
+docs/PLUGINS-EN.md     unofficial English translation of the plugin API guide
+test/                  manifest checks and tests that run mods against a fake `kb` object
+```
+
+## Writing plugins
+
+The API reference is [docs/PLUGINS-EN.md](docs/PLUGINS-EN.md), an unofficial English translation of the official
+[PLUGINS.md](https://github.com/kotlalipopus/Expressive-Keyboard/blob/main/PLUGINS.md) (in Russian, and the source of
+truth). The app's [built-in plugins](https://github.com/kotlalipopus/Expressive-Keyboard/tree/main/app/src/main/assets/plugins)
+are good examples.
+
+Conventions in this repo:
+
+- **ids** are generic and dotted, such as `smart.markdown.lists`. No personal names.
+- **Mods are ES5.** The default Rhino engine has no `async`/`await` or default parameters; avoid `let`, `const` and arrow
+  functions too. Use `.then()` for anything asynchronous. Set `"scriptEngine": "quickjs"` in the manifest if you need QuickJS.
+- **Ask for the fewest permissions** that work, and explain each one in the plugin's README.
+- Keep within the limits: 300 ms per script call, 64 actions, 60 HTTP requests a minute, `https://` only.
+- On a phone, a mod's errors and `console.log` output show in its card under **Script log**.
+
+### Adding a plugin
+
+1. Create `plugins/<name>/` with the plugin file, `README.md` and `CHANGELOG.md`.
+2. For a mod, add `test/plugins/<name>.test.js` (see the existing one; `test/lib/mock-kb.js` is the fake `kb`, so
+   add any `kb` calls your mod needs to it).
+3. Add a row to the table above.
+4. Run the tests.
+
+## Tests
+
+Needs Node.js 18 or later; there are no dependencies.
+
+```
+npm test
+```
+
+This checks that every manifest is valid JSON with a valid id and name, that ids are unique, and that each plugin folder
+has its README and CHANGELOG, then runs each mod's tests against the fake `kb`. GitHub Actions runs the same thing on
+every push and pull request. Passing tests are not a substitute for trying a mod on a phone.
+
+## Ideas
+
+Not started yet:
+
+- Obsidian Markdown toolbar: JSON with pinned wrap/insert actions
+- 3D printing symbols and shortcuts: `°` `±` `⌀` `µm`, and `;pla` → a print-settings line
+- Product-review shortcuts: a Pros/Cons/Verdict template and ★ ratings
+- 3D print calculator panel: filament grams ↔ meters, print cost, unit conversions
+- AI rewrite buttons using `kb.ai`
+- Now-playing media controls
+- Typing-speed (WPM) meter
+- A pixel pet that walks over the keys
+- Tilt-driven liquid or particle effects
+
+## License
+
+[MIT](LICENSE), the same as Expressive Keyboard.

@@ -1,0 +1,12 @@
+{
+  "name": "expressive-keyboard-plugins",
+  "private": true,
+  "description": "Plugins and mods for Expressive Keyboard",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

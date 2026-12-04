@@ -1,0 +1,72 @@
+// A fake Expressive Keyboard `kb` object, for testing mods in Node.
+// It models one text field holding `text` with a cursor at `cur`.
+// Only the calls used by the mods in this repo are implemented: add more as needed.
+"use strict";
+var fs = require("fs"), vm = require("vm");
+
+// Pull the JSON manifest out of a mod's /* @plugin { ... } */ comment.
+function readManifest(src) {
+  var m = src.match(/\/\*\s*@plugin([\s\S]*?)\*\//);
+  if (!m) throw new Error("no /* @plugin ... */ manifest comment found");
+  return JSON.parse(m[1]);
+}
+
+// Load a mod file into a fresh sandbox with a fake kb.
+//   text, cur  – field contents and cursor position (cur null/undefined = end of text)
+//   opts.config – overrides for the mod's config values (defaults come from the manifest)
+//   opts.field  – overrides for kb.field() (multiLine, password, package)
+function loadMod(file, text, cur, opts) {
+  opts = opts || {};
+  var src = fs.readFileSync(file, "utf8");
+  var manifest = readManifest(src);
+  var conf = {};
+  (manifest.config || []).forEach(function (c) { if (c.id) conf[c.id] = c.default; });
+  Object.assign(conf, opts.config || {});
+  var field = Object.assign({ multiLine: true, password: false, package: "md.obsidian" }, opts.field || {});
+
+  var st = { text: text || "", handlers: {}, buttons: {}, toasts: [], log: [], manifest: manifest };
+  st.cur = (cur === null || cur === undefined) ? st.text.length : cur;
+  st.kb = {
+    apiVersion: 4,
+    config: function (id) { return conf[id]; },
+    field: function () { return field; },
+    selectedText: function () { return ""; },
+    textBefore: function (n) { return st.text.slice(Math.max(0, st.cur - n), st.cur); },
+    textAfter: function (n) { return st.text.slice(st.cur, st.cur + n); },
+    finishComposing: function () {},
+    commit: function (s) { st.text = st.text.slice(0, st.cur) + s + st.text.slice(st.cur); st.cur += s.length; },
+    deleteBefore: function (n) { st.text = st.text.slice(0, st.cur - n) + st.text.slice(st.cur); st.cur -= n; },
+    setSelection: function (a) { st.cur = a; },
+    cursor: function () { return { start: st.cur, end: st.cur }; },
+    on: function (e, f) { st.handlers[e] = f; },
+    addButton: function (b) { st.buttons[b.id] = b; },
+    removeButton: function (id) { delete st.buttons[id]; },
+    toast: function (s) { st.toasts.push(s); }
+  };
+  var fakeConsole = { log: function () { st.log.push([].slice.call(arguments).join(" ")); } };
+  vm.runInNewContext(src, { kb: st.kb, console: fakeConsole }, { filename: file });
+
+  // Fire an event the way the keyboard would; returns the handler's result.
+  st.fire = function (event, arg) { return st.handlers[event] ? st.handlers[event](arg) : undefined; };
+  // Press Enter: if the mod doesn't cancel it, the keyboard types a newline.
+  st.enter = function () { if (st.fire("enter") !== false) st.kb.commit("\n"); };
+  // Field contents with "|" marking the cursor.
+  st.show = function () { return st.text.slice(0, st.cur) + "|" + st.text.slice(st.cur); };
+  return st;
+}
+
+// Tiny test helper: suite.check(name, got, expected)
+function suite(title) {
+  var s = { title: title, passed: 0, failed: 0 };
+  s.check = function (name, got, exp) {
+    if (got === exp) { s.passed++; console.log("  PASS " + name); }
+    else {
+      s.failed++;
+      console.log("  FAIL " + name + "\n     got " + JSON.stringify(got) + "\n     exp " + JSON.stringify(exp));
+    }
+  };
+  console.log(title);
+  return s;
+}
+
+module.exports = { readManifest: readManifest, loadMod: loadMod, suite: suite };
