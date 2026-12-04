@@ -18,7 +18,7 @@ https://example.com/post?utm_source=newsletter&id=7     →  https://example.com
 | Version | 1.0 ([changelog](CHANGELOG.md)) |
 | Permissions | `clipboard` |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (59 checks). **Not yet tried on a phone.** |
+| Status | Passes the mock tests (59 checks) and works on a phone. |
 
 ## What it cleans
 

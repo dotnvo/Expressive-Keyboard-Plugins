@@ -81,6 +81,14 @@ function loadMod(file, text, cur, opts) {
     addButton: function (b) { st.buttons[b.id] = b; },
     removeButton: function (id) { delete st.buttons[id]; },
     toast: function (s) { st.toasts.push(s); },
+    // Panels: st.panels[id].render() gives the elements; st.panel is the open panel ("keyboard" when closed).
+    addPanel: function (p) { st.panels[p.id] = p; },
+    openPanel: function (id) { st.panel = id || "keyboard"; },
+    closePanel: function () { st.panel = "keyboard"; },
+    refresh: function () {},
+    replaceAll: function (s) { st.text = s; st.cur = s.length; },
+    // Enabled mods with a script; tests set st.mods.
+    mods: function () { return st.mods; },
     // Suggestion bar: st.suggestions is what's shown; st.pickSuggestion(i) taps one.
     setSuggestions: function (words, onPick) { st.suggestions = words || []; st.onPick = onPick || null; },
     // Like the real keyboard, writing the clipboard fires the "clipboard" event again.
@@ -92,6 +100,7 @@ function loadMod(file, text, cur, opts) {
     // st.clock is the time in ms; tests move it forward.
     util: { now: function () { return st.clock; } }
   };
+  st.panels = {}; st.panel = "keyboard"; st.mods = [];
   st.suggestions = []; st.onPick = null; st.clipboard = null; st.copies = []; st.clock = 1000000;
   st.pickSuggestion = function (i) {
     var w = st.suggestions[i || 0];

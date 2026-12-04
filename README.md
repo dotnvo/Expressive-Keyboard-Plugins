@@ -10,8 +10,10 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
 | [Snowy Night](plugins/snowy-night/) | Christmas skin: frosted keys on a midnight sky, falling snow, sparkles, a passing sleigh | none | [snowy-night.json](plugins/snowy-night/snowy-night.json?raw=true) |
 | [Clean Links](plugins/clean-links/) | Copy a link with tracking junk, get a "Paste clean link" chip; shortens Amazon links | `clipboard` | [clean-links.js](plugins/clean-links/clean-links.js?raw=true) |
+| [Plugin Installer](plugins/plugin-installer/) | A 🧩 toolbar button listing the plugins here you don't have yet; tap one to type its link into Import by link | none | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
 
-Status: all pass the mock tests. Smart Markdown Lists and Snowy Night have been tested on a phone; Clean Links hasn't yet.
+Status: all pass the mock tests. Smart Markdown Lists, Snowy Night and Clean Links have been tested on a phone; Plugin
+Installer hasn't yet.
 
 ## Installing a plugin
 
@@ -21,6 +23,9 @@ Install by link. That's what lets the app update the plugin for you later.
 2. In Expressive Keyboard, open **Settings → Plugins and mods** and tap **Import by link**, then paste it.
 3. The keyboard lists the permissions the plugin asks for. Check them before you enable it.
 4. For a skin, tap **Apply style** in the plugin's card.
+
+Easier: install the [Plugin Installer](plugins/plugin-installer/) once this way. After that, open **Import by link**,
+tap the 🧩 button on the keyboard and pick a plugin, and its link is typed in for you.
 
 **Updating:** the app remembers the link a plugin came from. Tap **Check plugin updates** in **Settings → Plugins and
 mods** and it offers any plugin whose version has gone up. After a new version is pushed, give GitHub about 5 minutes
@@ -69,7 +74,9 @@ Conventions in this repo:
    `test/plugins/<name>.test.js` (see the existing ones). `test/lib/mock-kb.js` is the fake `kb`: add any `kb` calls
    your plugin needs to it.
 3. Add a row to the table above.
-4. Run the tests.
+4. Add it to `CATALOG` in [plugin-installer.js](plugins/plugin-installer/plugin-installer.js) and bump the installer's
+   version. Do the same when a plugin's version or permissions change. The tests fail until the list matches the repo.
+5. Run the tests.
 
 ## Tests
 
