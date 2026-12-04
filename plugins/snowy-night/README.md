@@ -10,7 +10,7 @@ over the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh
 | Version | 1.2 ([changelog](CHANGELOG.md)) |
 | Permissions | **None** |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests, and works on a phone: skin, snow, sparkles and sleigh. |
+| Status | Passes the mock tests, and tested on a Samsung Galaxy S24 Ultra. |
 
 ## What it does
 
@@ -79,13 +79,15 @@ The frosted-glass keys don't show what's drawn behind them, so snow behind the k
 keys. In front, the flakes are small and partly transparent. If they ever make letters hard to read, set **Snow position**
 to behind the keys.
 
-## Things to check on a phone
+## Tested on a phone
 
-- Are the letters easy to read on the frosted keys, in daylight too?
-- Is the snow visible, and is it too fast, too slow, too much? Use the sliders, then tell me which values feel right
-  so they can become the defaults.
-- Does the sleigh look like a sleigh?
-- Is the Script log in the plugin's card free of errors?
+On a Samsung Galaxy S24 Ultra:
+
+- Letters are easy to read on the frosted keys, with the snow in front.
+- Snow is visible, and the amount and speed sliders work. Heavy snow looks good.
+- Sparkles, the gold Enter burst and the sleigh all work. The sleigh is recognizable as a sleigh.
+- **Send the sleigh** and **Check plugin updates** (installed by link) work.
+- The Script log shows no errors.
 
 ## Screenshots
 
