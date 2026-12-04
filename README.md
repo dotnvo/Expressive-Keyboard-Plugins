@@ -87,7 +87,6 @@ every push and pull request. Passing tests are not a substitute for trying a mod
 Not started yet:
 
 - Typing-speed (WPM) meter
-- Product-review shortcuts: a Pros/Cons/Verdict template and ★ ratings (on hold)
 - Now-playing media controls
 - A pixel pet that walks over the keys
 - Tilt-driven liquid or particle effects
