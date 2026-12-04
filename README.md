@@ -9,11 +9,12 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 |---|---|---|---|
 | [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
 | [Snowy Night](plugins/snowy-night/) | Christmas skin: frosted keys on a midnight sky, falling snow, sparkles, a passing sleigh | none | [snowy-night.json](plugins/snowy-night/snowy-night.json?raw=true) |
+| [Deck the Halls](plugins/deck-the-halls/) | Red-and-green Christmas skin: twinkling lights, wreaths, swinging ornaments, confetti on Enter | none | [deck-the-halls.json](plugins/deck-the-halls/deck-the-halls.json?raw=true) |
 | [Clean Links](plugins/clean-links/) | Copy a link with tracking junk, get a "Paste clean link" chip; shortens Amazon links | `clipboard` | [clean-links.js](plugins/clean-links/clean-links.js?raw=true) |
 | [Plugin Installer](plugins/plugin-installer/) | A 🧩 toolbar button listing the plugins here you don't have yet; tap one to type its link into Import by link | none | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
 
-Status: all pass the mock tests. Smart Markdown Lists, Snowy Night and Clean Links have been tested on a phone; Plugin
-Installer hasn't yet.
+Status: all pass the mock tests. Smart Markdown Lists, Snowy Night and Clean Links have been tested on a phone; Deck the
+Halls and Plugin Installer haven't yet.
 
 ## Installing a plugin
 

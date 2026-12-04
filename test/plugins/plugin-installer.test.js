@@ -24,6 +24,7 @@ module.exports = function () {
   var s = mock.suite("plugin-installer");
   var st = mock.loadMod(FILE, "", null);
   var catalog = st.context.CATALOG;
+  var self = st.manifest.version;
 
   s.check("asks for no permissions", JSON.stringify(st.manifest.permissions || []), "[]");
 
@@ -55,15 +56,15 @@ module.exports = function () {
   s.check("button opens the panel", st.panel, "plugin:plugin.installer/catalog");
 
   // Nothing installed but the installer: everything else is offered.
-  st.mods = [{ id: "plugin.installer", name: "Plugin Installer", version: "1.0" }];
+  st.mods = [{ id: "plugin.installer", name: "Plugin Installer", version: self }];
   var panel = st.panels.catalog;
   var shown = cards(panel.render());
   s.check("offers the plugins you don't have", shown.length, catalog.length - 1);
-  s.check("hides itself", texts(panel.render()).join("|").indexOf("Plugin Installer  1.0") < 0, true);
+  s.check("hides itself", texts(panel.render()).join("|").indexOf("Plugin Installer  " + self) < 0, true);
 
   // Installed ones are hidden, older ones offered as updates.
   st.mods = [
-    { id: "plugin.installer", name: "Plugin Installer", version: "1.0" },
+    { id: "plugin.installer", name: "Plugin Installer", version: self },
     { id: "snowy.night.christmas", name: "Snowy Night", version: "1.3" },
     { id: "clean.links", name: "Clean Links", version: "0.9" }
   ];

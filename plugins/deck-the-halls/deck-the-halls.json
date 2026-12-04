@@ -1,0 +1,485 @@
+{
+  "id": "deck.halls.christmas",
+  "name": "Deck the Halls",
+  "version": "1.0",
+  "description": "A red-and-green Christmas skin: evergreen keys with a gold edge, cranberry function keys and a candy-cane Enter. Twinkling lights and two wreaths hang along the top, ornaments swing when you press space or Enter, glitter follows your finger and Enter bursts into confetti. Needs no permissions.",
+  "icon": "🎄",
+  "config": [
+    {
+      "type": "tab",
+      "title": "Lights"
+    },
+    {
+      "id": "lights",
+      "title": "String of lights along the top",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "id": "light_style",
+      "title": "Lights",
+      "type": "choice",
+      "default": "twinkle",
+      "showIf": "lights",
+      "choices": [
+        {
+          "id": "twinkle",
+          "title": "Twinkle"
+        },
+        {
+          "id": "chase",
+          "title": "Chase"
+        },
+        {
+          "id": "steady",
+          "title": "Steady"
+        }
+      ]
+    },
+    {
+      "id": "light_speed",
+      "title": "Twinkle speed",
+      "type": "slider",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "showIf": "lights"
+    },
+    {
+      "id": "wreaths",
+      "title": "Wreaths in the top corners",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "type": "tab",
+      "title": "Ornaments"
+    },
+    {
+      "id": "ornaments",
+      "title": "Hanging ornaments",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "id": "ornament_count",
+      "title": "How many",
+      "type": "slider",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "showIf": "ornaments"
+    },
+    {
+      "id": "ornament_swing",
+      "title": "Swing when you press space, Enter or backspace",
+      "type": "toggle",
+      "default": true,
+      "showIf": "ornaments"
+    },
+    {
+      "type": "tab",
+      "title": "Sparkle"
+    },
+    {
+      "id": "glitter",
+      "title": "Glitter where you touch",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "id": "enter_burst",
+      "title": "Confetti on Enter",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "id": "jingle",
+      "title": "Sleigh bells on Enter",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "type": "tab",
+      "title": "Presets"
+    },
+    {
+      "id": "preset_festive",
+      "type": "preset",
+      "title": "Festive (default)",
+      "values": {
+        "lights": true,
+        "light_style": "twinkle",
+        "wreaths": true,
+        "ornaments": true,
+        "ornament_swing": true,
+        "glitter": true,
+        "enter_burst": true,
+        "jingle": false
+      }
+    },
+    {
+      "id": "preset_calm",
+      "type": "preset",
+      "title": "Calm: steady lights, no glitter",
+      "values": {
+        "lights": true,
+        "light_style": "steady",
+        "wreaths": true,
+        "ornaments": true,
+        "ornament_swing": false,
+        "glitter": false,
+        "enter_burst": false,
+        "jingle": false
+      }
+    },
+    {
+      "id": "preset_still",
+      "type": "preset",
+      "title": "Still: skin only, no decorations",
+      "values": {
+        "lights": false,
+        "wreaths": false,
+        "ornaments": false,
+        "glitter": false,
+        "enter_burst": false,
+        "jingle": false
+      }
+    }
+  ],
+  "skin": {
+    "keyboard": {
+      "background": {
+        "colors": [
+          "#123D27",
+          "#0C2E1D",
+          "#071C11"
+        ],
+        "angle": 90
+      },
+      "orbs": [
+        {
+          "color": "#33FFC94A",
+          "x": 0.9,
+          "y": 1.05,
+          "r": 0.45
+        },
+        {
+          "color": "#2EFF3B3B",
+          "x": 0.08,
+          "y": -0.05,
+          "r": 0.5
+        },
+        {
+          "color": "#264CB862",
+          "x": 0.5,
+          "y": 1.1,
+          "r": 0.4
+        }
+      ],
+      "corner": 24,
+      "font": "serif",
+      "trail": "#FFC94A"
+    },
+    "colors": {
+      "background": "#0C2E1D",
+      "key": "#1D6440",
+      "keyText": "#FFF6E5",
+      "func": "#8E1B26",
+      "funcText": "#FFE9C7",
+      "accent": "#E43A44",
+      "accentText": "#FFFFFF"
+    },
+    "keys": {
+      "*": {
+        "material": "solid",
+        "background": {
+          "colors": [
+            "#21704A",
+            "#185636"
+          ],
+          "angle": 90
+        },
+        "text": "#FFF6E5",
+        "border": "#80E0B55A",
+        "borderWidth": 1,
+        "pressedBackground": "#2E8C5C",
+        "shadow": 4,
+        "shadowY": 2,
+        "shadowColor": "#66000000",
+        "press": "bounce",
+        "pressScale": 1.08,
+        "radius": 12,
+        "inset": 1.5
+      },
+      "func": {
+        "background": {
+          "colors": [
+            "#A3202E",
+            "#7E1621"
+          ],
+          "angle": 90
+        },
+        "text": "#FFE9C7",
+        "border": "#80F2C36B",
+        "pressedBackground": "#C22A39"
+      },
+      "space": {
+        "label": "Merry Christmas",
+        "text": "#F7D78B",
+        "fontScale": 0.8,
+        "italic": true
+      },
+      "enter": {
+        "background": {
+          "colors": [
+            "#F0444E",
+            "#B01E2B"
+          ],
+          "angle": 135
+        },
+        "text": "#FFFFFF",
+        "border": "#FFFFFF",
+        "borderWidth": 2,
+        "borderStyle": "dashed",
+        "glow": "#80FF5A5A",
+        "pressedBackground": "#FF6B73",
+        "pressedText": "#FFFFFF"
+      }
+    },
+    "popup": {
+      "radius": 14,
+      "background": "#185636",
+      "border": "#E0B55A",
+      "text": "#FFF6E5",
+      "pressedBackground": "#E43A44",
+      "pressedText": "#FFFFFF"
+    },
+    "chips": {
+      "material": "none",
+      "text": "#FFE9C7"
+    },
+    "buttons": {
+      "material": "solid",
+      "background": "#8E1B26",
+      "text": "#FFE9C7",
+      "pressedBackground": "#E43A44"
+    },
+    "panel": {
+      "material": "solid",
+      "background": "#E60C2E1D",
+      "radius": 22
+    }
+  },
+  "script": [
+    "// Deck the Halls: twinkling lights with wreaths along the top, ornaments that swing,",
+    "// glitter where you touch and confetti on Enter. Needs no permissions. Plain ES5 for Rhino.",
+    "var WREATH = [",
+    "  '....gGgGg....',",
+    "  '..gGgbgGgGg..',",
+    "  '.gGgG...GgGg.',",
+    "  '.gb.......bg.',",
+    "  'gGg.......gGg',",
+    "  'gG.........Gg',",
+    "  'gGb.......bGg',",
+    "  'gG.........Gg',",
+    "  'gGg.......gGg',",
+    "  '.gb.......bg.',",
+    "  '.gGrr.k.rrGg.',",
+    "  '..grrrkrrrg..',",
+    "  '.....r.r.....',",
+    "  '....r...r....'",
+    "];",
+    "var WREATH_PALETTE = { g: '#1E7A3E', G: '#4CB862', b: '#FF4050', r: '#E02A36', k: '#A0121D' };",
+    "var WREATH_SCALE = 1.5;",
+    "var WREATH_W = WREATH[0].length * WREATH_SCALE;",
+    "",
+    "var BULB_COLORS = ['#FF3B3B', '#3BE36B', '#FFC94A', '#FFF1C9'];",
+    "var ORNAMENT_COLORS = ['#E8303C', '#FFC94A', '#2FBF5B', '#C9D6FF', '#E8303C'];",
+    "var BULB_SPACING = 24;        // dp between bulbs",
+    "var WIRE_TOP = 1;             // dp from the top of the keyboard",
+    "var SAG = 6;                  // how far each swag of wire dips, dp",
+    "var STRING = 5;               // ornament string length, dp",
+    "var ORNAMENT_R = 4.5;",
+    "",
+    "var size = { width: 0, height: 0 };",
+    "var drawnWidth = 0;           // keyboard width the decorations were laid out for (0 = nothing laid out)",
+    "var sinceSizeCheck = 0;",
+    "var clock = 0;                // ms of keyboard time, drives the twinkle",
+    "var bulbs = [];               // { x, y, color, rate, phase }",
+    "var ornaments = [];           // { x, y, color, angle, speed, drift }",
+    "var drawing = false;          // whether the overlay currently shows something",
+    "",
+    "function cfg(id) { return kb.config(id); }",
+    "",
+    "// Height of the wire at x: one gentle swag every ~140 dp.",
+    "function swags() { return Math.max(1, Math.round(size.width / 140)); }",
+    "function wireY(x) {",
+    "  var w = size.width / swags();",
+    "  return WIRE_TOP + SAG * Math.sin(Math.PI * ((x % w) / w));",
+    "}",
+    "",
+    "// Where to hang ornaments: in the gaps between keys in the top row, so they don't cover letters.",
+    "function topRowGaps() {",
+    "  var keys = kb.keys() || [], top = Infinity, row = [], gaps = [];",
+    "  keys.forEach(function (k) { if (k.y < top) top = k.y; });",
+    "  keys.forEach(function (k) { if (Math.abs(k.y - top) < 4) row.push(k); });",
+    "  row.sort(function (a, b) { return a.x - b.x; });",
+    "  for (var i = 1; i < row.length; i++) gaps.push((row[i - 1].x + row[i - 1].w + row[i].x) / 2);",
+    "  return gaps;",
+    "}",
+    "",
+    "function layout() {",
+    "  bulbs = []; ornaments = [];",
+    "  drawnWidth = size.width;",
+    "  if (size.width <= 0) return;",
+    "  var left = cfg('wreaths') ? WREATH_W + 4 : 6, right = size.width - left;",
+    "  var n = Math.max(2, Math.floor((right - left) / BULB_SPACING));",
+    "  for (var i = 0; i <= n; i++) {",
+    "    var x = left + (right - left) * i / n;",
+    "    bulbs.push({ x: x, y: wireY(x) + 2.5, color: BULB_COLORS[i % BULB_COLORS.length],",
+    "      rate: 0.6 + ((i * 37) % 10) / 10, phase: (i * 2.39) % (2 * Math.PI) });",
+    "  }",
+    "  var count = cfg('ornament_count'), gaps = topRowGaps();",
+    "  for (var j = 0; j < count; j++) {",
+    "    var want = size.width * (j + 1) / (count + 1), best = want;",
+    "    // Nearest key gap to an even spacing, if the keyboard has a top row we can see.",
+    "    gaps.forEach(function (g) { if (Math.abs(g - want) < Math.abs(best - want) || best === want) best = g; });",
+    "    if (gaps.length && Math.abs(best - want) > size.width / (count + 1)) best = want;",
+    "    ornaments.push({ x: best, y: wireY(best) + 1, color: ORNAMENT_COLORS[j % ORNAMENT_COLORS.length],",
+    "      angle: 0, speed: 0, drift: j * 1.7 });",
+    "  }",
+    "}",
+    "",
+    "// 0..1: how bright bulb i is right now.",
+    "function brightness(b, i) {",
+    "  var style = cfg('light_style'), speed = cfg('light_speed') / 4;",
+    "  if (style === 'steady') return 1;",
+    "  if (style === 'chase') {",
+    "    var step = Math.floor(clock * speed / 450) % 3;",
+    "    return i % 3 === step ? 1 : 0.25;",
+    "  }",
+    "  return 0.55 + 0.45 * Math.sin(clock / 1000 * speed * 2.2 * b.rate + b.phase);",
+    "}",
+    "",
+    "function wirePoints() {",
+    "  var pts = [], left = cfg('wreaths') ? WREATH_W / 2 : 0, right = size.width - left;",
+    "  for (var x = left; x <= right; x += 6) pts.push([x, wireY(x)]);",
+    "  pts.push([right, wireY(right)]);",
+    "  return pts;",
+    "}",
+    "",
+    "function circle(cx, cy, r, color, alpha) {",
+    "  return { type: 'circle', x: cx - r, y: cy - r, r: r, color: color, alpha: alpha };",
+    "}",
+    "",
+    "function draw() {",
+    "  var els = [];",
+    "  var lights = cfg('lights'), wreaths = cfg('wreaths'), orn = cfg('ornaments');",
+    "  if ((lights || orn) && size.width > 0) {",
+    "    els.push({ type: 'line', points: wirePoints(), color: '#4A7A50', width: 1.2, alpha: 0.9 });",
+    "  }",
+    "  if (lights) {",
+    "    bulbs.forEach(function (b, i) {",
+    "      var on = brightness(b, i);",
+    "      els.push(circle(b.x, b.y + 1.5, 5, b.color, 0.28 * on));",
+    "      els.push({ type: 'rect', x: b.x - 1, y: b.y - 2.5, w: 2, h: 2, color: '#3A3A2A' });",
+    "      els.push(circle(b.x, b.y + 1.5, 2.4, b.color, 0.35 + 0.65 * on));",
+    "    });",
+    "  }",
+    "  if (orn) {",
+    "    ornaments.forEach(function (o) {",
+    "      var ex = o.x + Math.sin(o.angle) * STRING, ey = o.y + Math.cos(o.angle) * STRING;",
+    "      var cx = o.x + Math.sin(o.angle) * (STRING + ORNAMENT_R), cy = o.y + Math.cos(o.angle) * (STRING + ORNAMENT_R);",
+    "      els.push({ type: 'line', points: [[o.x, o.y], [ex, ey]], color: '#D9B25F', width: 0.8 });",
+    "      els.push(circle(cx, cy, ORNAMENT_R, o.color, 1));",
+    "      els.push({ type: 'rect', x: ex - 1.5, y: ey - 1, w: 3, h: 2, color: '#D9B25F' });",
+    "      els.push(circle(cx - 1.4, cy - 1.4, 1.2, '#FFFFFF', 0.7));",
+    "    });",
+    "  }",
+    "  if (wreaths && size.width > 0) {",
+    "    els.push({ type: 'pixels', x: 2, y: 0, scale: WREATH_SCALE, rows: WREATH, palette: WREATH_PALETTE });",
+    "    els.push({ type: 'pixels', x: size.width - WREATH_W - 2, y: 0, scale: WREATH_SCALE, rows: WREATH, palette: WREATH_PALETTE });",
+    "  }",
+    "  if (els.length) { kb.overlay(els); drawing = true; }",
+    "  else if (drawing) { kb.clearOverlay(); drawing = false; }",
+    "}",
+    "",
+    "// Ornaments are little pendulums with a slow breeze, so they're never quite still.",
+    "function swing(dt) {",
+    "  var s = dt / 1000;",
+    "  ornaments.forEach(function (o) {",
+    "    var breeze = 0.35 * Math.sin(clock / 1700 + o.drift);",
+    "    o.speed += (-38 * o.angle - 1.6 * o.speed + breeze) * s;",
+    "    o.angle += o.speed * s;",
+    "    if (o.angle > 1.1) { o.angle = 1.1; o.speed = 0; }",
+    "    if (o.angle < -1.1) { o.angle = -1.1; o.speed = 0; }",
+    "  });",
+    "}",
+    "",
+    "function kick(strength) {",
+    "  if (!cfg('ornaments') || !cfg('ornament_swing')) return;",
+    "  ornaments.forEach(function (o, i) { o.speed += (i % 2 ? -1 : 1) * strength * (0.7 + Math.random() * 0.6); });",
+    "}",
+    "",
+    "function applyParticles() {",
+    "  if (cfg('glitter')) {",
+    "    kb.particles.set('glitter', {",
+    "      max: 500, size: 2.2, colors: ['#FFC94A', '#FF4050', '#4CB862', '#FFFFFF'], gravity: 140, drag: 1.4,",
+    "      life: 0.6, fade: true, bounds: 'kill', emitOnTouch: 2, speed: 100, layer: 'overlay'",
+    "    });",
+    "  } else kb.particles.remove('glitter');",
+    "  kb.particles.set('confetti', {",
+    "    max: 400, size: 3, colors: ['#FF3B3B', '#3BE36B', '#FFC94A', '#FFFFFF'], gravity: 280, drag: 0.9,",
+    "    life: 1, fade: true, bounds: 'kill', layer: 'overlay'",
+    "  });",
+    "}",
+    "",
+    "function apply() {",
+    "  size = kb.keyboardSize() || { width: 0, height: 0 };",
+    "  layout();",
+    "  applyParticles();",
+    "  draw();",
+    "}",
+    "",
+    "// Right after the keyboard appears it can report a width of 0. Check once a second.",
+    "function checkSize(dt) {",
+    "  sinceSizeCheck += dt;",
+    "  if (sinceSizeCheck < 1000) return;",
+    "  sinceSizeCheck = 0;",
+    "  var w = (kb.keyboardSize() || {}).width || 0;",
+    "  if (w > 0 && w !== drawnWidth) apply();",
+    "}",
+    "",
+    "kb.on('frame', function (dt) {",
+    "  checkSize(dt);",
+    "  if (!cfg('lights') && !cfg('ornaments')) return;",
+    "  clock += dt;",
+    "  if (cfg('ornaments')) swing(dt);",
+    "  draw();",
+    "});",
+    "",
+    "kb.on('enter', function () {",
+    "  if (cfg('enter_burst')) {",
+    "    var r = kb.keyRect('enter');",
+    "    if (r) kb.particles.emit('confetti', { count: 30, x: r.x, y: r.y, w: r.w, h: r.h / 2, speed: 250, angle: 270, spread: 140 });",
+    "  }",
+    "  if (cfg('jingle')) {",
+    "    kb.tone(2637, 60, { volume: 0.18, wave: 'sine' });",
+    "    setTimeout(function () { kb.tone(3136, 60, { volume: 0.18, wave: 'sine' }); }, 80);",
+    "    setTimeout(function () { kb.tone(2637, 120, { volume: 0.18, wave: 'sine' }); }, 160);",
+    "  }",
+    "  kick(3);",
+    "  // Returns nothing, so Enter still works as normal.",
+    "});",
+    "kb.on('space', function () { kick(1.6); });",
+    "kb.on('backspace', function () { kick(1); });",
+    "",
+    "kb.on('option', apply);",
+    "kb.on('show', apply);",
+    "kb.on('device', apply);       // rotation changes the keyboard width",
+    "apply();"
+  ]
+}

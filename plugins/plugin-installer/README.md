@@ -7,10 +7,10 @@ link is typed into the **Import by link** box for you. No more finding and copyi
 |---|---|
 | File | [`plugin-installer.js`](plugin-installer.js) ([raw download](plugin-installer.js?raw=true)) |
 | id | `plugin.installer` |
-| Version | 1.0 ([changelog](CHANGELOG.md)) |
+| Version | 1.1 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (35 checks). **Not yet tried on a phone.** |
+| Status | Passes the mock tests (37 checks). **Not yet tried on a phone.** |
 
 ## Installing a plugin with it
 
