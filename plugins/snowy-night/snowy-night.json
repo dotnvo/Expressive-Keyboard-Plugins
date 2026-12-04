@@ -1,7 +1,7 @@
 {
   "id": "snowy.night.christmas",
   "name": "Snowy Night",
-  "version": "1.1",
+  "version": "1.2",
   "description": "A Christmas skin: midnight-blue sky, frosted-glass keys and warm gold lights. Snow drifts down over the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh flies past now and then. Needs no permissions.",
   "icon": "❄",
   "config": [
@@ -111,9 +111,10 @@
     },
     {
       "id": "sleigh_now",
-      "title": "Fly now",
+      "title": "Send the sleigh",
       "type": "button",
-      "showIf": "sleigh"
+      "showIf": "sleigh",
+      "description": "It flies a moment after the keyboard is next on screen."
     },
     {
       "type": "tab",
@@ -377,7 +378,9 @@
     "});",
     "",
     "kb.on('option', function (e) {",
-    "  if (e.id === 'sleigh_now') { if (!sleigh) startSleigh(); return; }",
+    "  // The button is pressed in settings, usually with the keyboard closed, and frames only",
+    "  // tick while the keyboard is on screen. So schedule the sleigh for 1.5 s of keyboard time.",
+    "  if (e.id === 'sleigh_now') { if (!sleigh) waited = Math.max(0, nextFlight - 1500); return; }",
     "  apply();",
     "});",
     "kb.on('show', apply);",

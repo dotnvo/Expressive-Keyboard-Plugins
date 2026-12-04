@@ -74,10 +74,15 @@ module.exports = function () {
   var none = load({ sleigh: false });
   frames(none, 20000);
   s.check("sleigh off never flies", none.overlay, null);
+  // "Send the sleigh" is pressed in settings while the keyboard is closed (no frames),
+  // so it schedules a flight for 1.5 s after the keyboard is back on screen.
   var now = load();
   now.fire("option", { id: "sleigh_now" });
-  frames(now, 100);
-  s.check("Fly now button", !!now.overlay, true);
+  s.check("Send the sleigh waits for the keyboard", now.overlay, null);
+  frames(now, 1000);
+  s.check("...not yet after 1 s of keyboard time", now.overlay, null);
+  frames(now, 700);
+  s.check("...flies after 1.5 s of keyboard time", !!now.overlay, true);
   now.fire("hide");
   s.check("hiding the keyboard clears the sleigh", now.overlay, null);
 

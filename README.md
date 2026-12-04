@@ -10,19 +10,20 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
 | [Snowy Night](plugins/snowy-night/) | Christmas skin: frosted keys on a midnight sky, falling snow, sparkles, a passing sleigh | none | [snowy-night.json](plugins/snowy-night/snowy-night.json?raw=true) |
 
-Status: both pass the mock tests. Smart Markdown Lists has been tested on a phone in several apps; Snowy Night's skin,
-sparkles and sleigh work on a phone, and its snow fix (1.1) is waiting to be tried.
+Status: both pass the mock tests and have been tested on a phone.
 
 ## Installing a plugin
 
-1. On your phone, tap the plugin's **Download** link above. It opens the raw file.
-2. Save the file, or select all of the text and copy it.
-3. In Expressive Keyboard, open **Settings → Plugins and mods** and import it **from a file** or **from the clipboard**.
-4. The keyboard lists the permissions the plugin asks for. Check them before you enable it.
-5. For a skin, tap **Apply style** in the plugin's card.
+1. Long-press the plugin's **Download** link above and copy the link.
+2. In Expressive Keyboard, open **Settings → Plugins and mods** and tap **Import by link**, then paste it.
+3. The keyboard lists the permissions the plugin asks for. Check them before you enable it.
+4. For a skin, tap **Apply style** in the plugin's card.
 
-Importing a newer version with the same id replaces the old one. Each plugin's folder has a README with its settings,
-permissions and known issues, and a CHANGELOG.
+**Updating:** the app remembers the link a plugin came from. Tap **Check plugin updates** in **Settings → Plugins and
+mods** and it offers any plugin whose version has gone up. You can also save the file and import it **from a file** or
+**from the clipboard**; then importing a newer version with the same id replaces the old one.
+
+Each plugin's folder has a README with its settings, permissions and known issues, and a CHANGELOG.
 
 ## Repository layout
 
@@ -48,6 +49,8 @@ Conventions in this repo:
 - **ids** are generic and dotted, such as `smart.markdown.lists`. No personal names.
 - **Mods are ES5.** The default Rhino engine has no `async`/`await` or default parameters; avoid `let`, `const` and arrow
   functions too. Use `.then()` for anything asynchronous. Set `"scriptEngine": "quickjs"` in the manifest if you need QuickJS.
+- **Bump `version` with every change** to a plugin file, and add a CHANGELOG entry. The app's **Check plugin
+  updates** only offers a file whose version number is higher than the installed one.
 - **Ask for the fewest permissions** that work, and explain each one in the plugin's README.
 - Keep within the limits: 300 ms per script call, 64 actions, 60 HTTP requests a minute, `https://` only.
 - On a phone, a mod's errors and `console.log` output show in its card under **Script log**.

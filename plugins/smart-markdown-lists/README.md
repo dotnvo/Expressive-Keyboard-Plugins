@@ -38,12 +38,21 @@ These appear in the mod's card under **Settings → Plugins and mods**.
 
 ## Install
 
-1. On your phone, open the [raw file](smart-markdown-lists.js?raw=true).
-2. Either save it to the phone, or select all of the text and copy it.
-3. In Expressive Keyboard, go to **Settings → Plugins and mods** and import it **from a file** or **from the clipboard**.
-4. Review the permission request (`read_text` only) and enable the mod.
+1. In Expressive Keyboard, go to **Settings → Plugins and mods** and tap **Import by link**.
+2. Paste this link:
+   ```
+   https://github.com/dotnvo/Expressive-Keyboard-Plugins/blob/main/plugins/smart-markdown-lists/smart-markdown-lists.js
+   ```
+3. Review the permission request (`read_text` only) and enable the mod.
 
-To update, import the new version the same way. It has the same id, so it replaces the old one.
+## Update
+
+Because it was installed by link, the app remembers where it came from. In **Settings → Plugins and mods**, tap
+**Check plugin updates**. It offers the new version whenever this file's version number goes up. There's no need to
+delete the old one first.
+
+If you installed from a file or the clipboard instead, either reinstall once by link, or import the new file the same
+way. It has the same id, so it replaces the old one.
 
 ## Permissions
 

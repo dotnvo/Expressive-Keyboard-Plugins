@@ -1,5 +1,10 @@
 # Changelog: Snowy Night
 
+## 1.2 (2026-12-04)
+
+- **Fly now** is now **Send the sleigh**. The settings screen can't open the keyboard, so the button used to do
+  nothing; now it schedules the sleigh to fly a moment after the keyboard is next on screen.
+
 ## 1.1 (2026-12-04)
 
 - Fixed: no snow appeared. Flakes were created just above the keyboard's top edge, and the keyboard removes particles

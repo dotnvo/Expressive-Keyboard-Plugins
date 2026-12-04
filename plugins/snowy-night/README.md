@@ -7,10 +7,10 @@ over the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh
 |---|---|
 | File | [`snowy-night.json`](snowy-night.json) ([raw download](snowy-night.json?raw=true)) |
 | id | `snowy.night.christmas` |
-| Version | 1.1 ([changelog](CHANGELOG.md)) |
+| Version | 1.2 ([changelog](CHANGELOG.md)) |
 | Permissions | **None** |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests. On a phone, the skin, sparkles and sleigh work; the snow fix in 1.1 is waiting to be tried. |
+| Status | Passes the mock tests, and works on a phone: skin, snow, sparkles and sleigh. |
 
 ## What it does
 
@@ -41,18 +41,30 @@ In the mod's card under **Settings → Plugins and mods**:
 | | Jingle on Enter | off |
 | Sleigh | Sleigh flies past | on |
 | | Every how many minutes (1–15) | 3 |
-| | Fly now (button) | |
+| | Send the sleigh (button): it flies a moment after the keyboard is next on screen | |
 | Presets | Festive (default), Calm (light snow only), Still (skin only, no animation) | |
 
 ## Install
 
-1. On your phone, open the [raw file](snowy-night.json?raw=true).
-2. Either save it to the phone, or select all of the text and copy it.
-3. In Expressive Keyboard, go to **Settings → Plugins and mods** and import it **from a file** or **from the clipboard**.
-4. In the plugin's card, tap **Apply style** to switch the skin on. **Remove style** goes back to the default look.
+1. In Expressive Keyboard, go to **Settings → Plugins and mods** and tap **Import by link**.
+2. Paste this link:
+   ```
+   https://github.com/dotnvo/Expressive-Keyboard-Plugins/blob/main/plugins/snowy-night/snowy-night.json
+   ```
+3. In the plugin's card, tap **Apply style** to switch the skin on. **Remove style** goes back to the default look.
 
-The first sleigh flies about 15 seconds after the keyboard opens, so you can see it right away. Use **Fly now** to
-see it again.
+The first sleigh flies about 15 seconds after the keyboard opens, so you can see it right away. To see it again, tap
+**Send the sleigh** in the plugin's settings, then open the keyboard: it flies a moment later. (The settings screen
+can't open the keyboard, so the button schedules the flight instead.)
+
+## Update
+
+Because it was installed by link, the app remembers where it came from. In **Settings → Plugins and mods**, tap
+**Check plugin updates**. It offers the new version whenever this file's version number goes up. There's no need to
+delete the old one first.
+
+If you installed from a file or the clipboard instead, either reinstall once by link, or import the new file the same
+way. It has the same id, so it replaces the old one.
 
 ## Permissions
 
