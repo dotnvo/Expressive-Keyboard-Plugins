@@ -1,5 +1,12 @@
 # Changelog: Snowy Night
 
+## 1.3 (2026-12-05)
+
+- Fixed: snow sometimes didn't fall until the keyboard was closed and reopened. Right after the keyboard appears it can
+  report a width of 0, and the snow wasn't set up again afterward. It now checks the keyboard size once a second while
+  the keyboard is on screen and restarts the snow if needed. This also keeps the snow full-width after rotating the
+  phone or switching to one-handed mode.
+
 ## 1.2 (2026-12-04)
 
 - **Fly now** is now **Send the sleigh**. The settings screen can't open the keyboard, so the button used to do

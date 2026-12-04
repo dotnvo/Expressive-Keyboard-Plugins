@@ -42,6 +42,19 @@ module.exports = function () {
     m.script.join("\n") + "; return SLEIGH;")();
   s.check("sleigh rows are even", rows.every(function (r) { return r.length === rows[0].length; }), true);
 
+  // Right after the keyboard appears it can report width 0. v1.2 then removed the snow and
+  // never set it up again until the keyboard was reopened.
+  var kbSize = { width: 0, height: 0 };
+  var late = mock.loadMod(FILE, "", null, { size: kbSize });
+  late.fire("show");
+  s.check("no snow while the keyboard has no size", "snow" in late.systems, false);
+  kbSize.width = 400; kbSize.height = 260;            // the keyboard finishes laying out
+  frames(late, 1100);
+  s.check("snow starts once the keyboard has a size", !!late.systems.snow && late.systems.snow.rateW, 400);
+  kbSize.width = 800;                                 // rotated to landscape
+  frames(late, 1100);
+  s.check("snow follows a width change", late.systems.snow && late.systems.snow.rateW, 800);
+
   // Turning effects off.
   var off = load({ snow: false, sparkles: false });
   s.check("snow off removes snow", "snow" in off.systems, false);

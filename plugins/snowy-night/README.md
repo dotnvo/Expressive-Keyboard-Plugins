@@ -7,7 +7,7 @@ over the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh
 |---|---|
 | File | [`snowy-night.json`](snowy-night.json) ([raw download](snowy-night.json?raw=true)) |
 | id | `snowy.night.christmas` |
-| Version | 1.2 ([changelog](CHANGELOG.md)) |
+| Version | 1.3 ([changelog](CHANGELOG.md)) |
 | Permissions | **None** |
 | Engine | Rhino (default) |
 | Status | Passes the mock tests, and tested on a Samsung Galaxy S24 Ultra. |
