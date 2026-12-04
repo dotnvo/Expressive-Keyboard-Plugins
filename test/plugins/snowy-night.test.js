@@ -1,0 +1,77 @@
+// Tests for plugins/snowy-night against the mock kb. These check the logic only:
+// how the snow, sparkles and sleigh actually look can only be judged on a phone.
+"use strict";
+var path = require("path");
+var mock = require("../lib/mock-kb");
+
+var FILE = path.join(__dirname, "..", "..", "plugins", "snowy-night", "snowy-night.json");
+
+module.exports = function () {
+  var s = mock.suite("snowy-night");
+  function load(config) { return mock.loadMod(FILE, "", null, { config: config }); }
+  // Run `ms` of frames at ~30 fps.
+  function frames(st, ms) { for (var t = 0; t < ms; t += 33) st.fire("frame", 33); }
+
+  var st = load();
+  var m = st.manifest;
+  s.check("asks for no permissions", JSON.stringify(m.permissions || []), "[]");
+  s.check("has a skin", typeof m.skin, "object");
+  s.check("defaults: snow, sparkles, burst systems", Object.keys(st.systems).sort().join(","), "burst,snow,sparkle");
+  s.check("snow is behind the keys", st.systems.snow.layer || "background", "background");
+  s.check("snow spans keyboard width", st.systems.snow.rateW, 400);
+  s.check("snow amount sets max", st.systems.snow.max, 320);
+
+  // Every config id the script reads must exist in the manifest.
+  var ids = {};
+  m.config.forEach(function (c) { if (c.id) ids[c.id] = true; });
+  var used = (Array.isArray(m.script) ? m.script.join("\n") : m.script).match(/cfg\('([a-z_]+)'\)/g) || [];
+  var missing = used.map(function (u) { return u.slice(5, -2); }).filter(function (id) { return !ids[id]; });
+  s.check("script only reads settings that exist", missing.join(","), "");
+
+  // Pixel-art rows must all be the same width.
+  var rows = new Function("var kb={on:function(){},config:function(){},keyboardSize:function(){return{width:0}}," +
+    "particles:{set:function(){},remove:function(){}},clearOverlay:function(){}};" +
+    m.script.join("\n") + "; return SLEIGH;")();
+  s.check("sleigh rows are even", rows.every(function (r) { return r.length === rows[0].length; }), true);
+
+  // Turning effects off.
+  var off = load({ snow: false, sparkles: false });
+  s.check("snow off removes snow", "snow" in off.systems, false);
+  s.check("sparkles off removes sparkles", "sparkle" in off.systems, false);
+  var live = load();
+  live.kb.setConfig("snow", false);
+  live.fire("option", { id: "snow", value: false });
+  s.check("turning snow off live removes it", "snow" in live.systems, false);
+
+  // Enter: burst from the Enter key, never cancels Enter.
+  var e = load();
+  var ret = e.fire("enter");
+  s.check("Enter is not cancelled", ret, undefined);
+  s.check("Enter bursts from Enter key", e.emits.length === 1 && e.emits[0].name === "burst" && e.emits[0].opts.x === 330, true);
+  s.check("no jingle by default", e.tones.length + e.timers.length, 0);
+  var j = load({ jingle: true, enter_burst: false });
+  j.fire("enter");
+  j.runTimers();
+  s.check("jingle plays two notes", j.tones.length, 2);
+  s.check("burst off emits nothing", j.emits.length, 0);
+
+  // Sleigh: first flight ~15 s after loading, crosses in ~5 s, then clears.
+  var sl = load();
+  frames(sl, 14000);
+  s.check("no sleigh before 15 s", sl.overlay, null);
+  frames(sl, 1500);
+  s.check("sleigh appears", !!(sl.overlay && sl.overlay[0].type === "pixels"), true);
+  frames(sl, 5500);
+  s.check("sleigh clears after crossing", sl.overlay, null);
+  var none = load({ sleigh: false });
+  frames(none, 20000);
+  s.check("sleigh off never flies", none.overlay, null);
+  var now = load();
+  now.fire("option", { id: "sleigh_now" });
+  frames(now, 100);
+  s.check("Fly now button", !!now.overlay, true);
+  now.fire("hide");
+  s.check("hiding the keyboard clears the sleigh", now.overlay, null);
+
+  return s;
+};

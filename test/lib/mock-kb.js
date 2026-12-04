@@ -11,24 +11,63 @@ function readManifest(src) {
   return JSON.parse(m[1]);
 }
 
+// Read a plugin file: a .js mod (manifest in its comment) or a .json plugin
+// (script, if any, in its "script" field as a string or an array of lines).
+function readPlugin(file) {
+  var src = fs.readFileSync(file, "utf8");
+  if (/\.json$/.test(file)) {
+    var m = JSON.parse(src);
+    var code = Array.isArray(m.script) ? m.script.join("\n") : (m.script || "");
+    return { manifest: m, code: code };
+  }
+  return { manifest: readManifest(src), code: src };
+}
+
 // Load a mod file into a fresh sandbox with a fake kb.
 //   text, cur  – field contents and cursor position (cur null/undefined = end of text)
 //   opts.config – overrides for the mod's config values (defaults come from the manifest)
 //   opts.field  – overrides for kb.field() (multiLine, password, package)
 function loadMod(file, text, cur, opts) {
   opts = opts || {};
-  var src = fs.readFileSync(file, "utf8");
-  var manifest = readManifest(src);
+  var plugin = readPlugin(file), src = plugin.code, manifest = plugin.manifest;
   var conf = {};
   (manifest.config || []).forEach(function (c) { if (c.id) conf[c.id] = c.default; });
   Object.assign(conf, opts.config || {});
   var field = Object.assign({ multiLine: true, password: false, package: "md.obsidian" }, opts.field || {});
 
-  var st = { text: text || "", handlers: {}, buttons: {}, toasts: [], log: [], manifest: manifest };
+  var st = { text: text || "", handlers: {}, buttons: {}, toasts: [], log: [], manifest: manifest,
+    // Drawing, effects and sound are recorded so tests can inspect them.
+    systems: {}, emits: [], overlay: null, tones: [], timers: [] };
   st.cur = (cur === null || cur === undefined) ? st.text.length : cur;
+  var size = opts.size || { width: 400, height: 260 };
+  var keys = opts.keys || [{ label: "enter", type: "enter", x: 330, y: 200, w: 66, h: 50, cx: 363, cy: 225 }];
   st.kb = {
     apiVersion: 4,
-    config: function (id) { return conf[id]; },
+    config: function (id) {
+      if (id === undefined) return Object.assign({}, conf);
+      return conf[id];
+    },
+    setConfig: function (id, v) { conf[id] = v; },
+    keyboardSize: function () { return size; },
+    keys: function () { return keys; },
+    keyRect: function (label) {
+      for (var i = 0; i < keys.length; i++) if (keys[i].label === label) return keys[i];
+      return null;
+    },
+    overlay: function (els) { st.overlay = els; },
+    clearOverlay: function () { st.overlay = null; },
+    particles: {
+      set: function (name, s) { st.systems[name] = s; },
+      emit: function (name, e) {
+        if (!st.systems[name]) throw new Error("emit into unknown particle system " + name);
+        st.emits.push({ name: name, opts: e });
+      },
+      remove: function (name) { delete st.systems[name]; },
+      clear: function () {},
+      count: function () { return 0; }
+    },
+    tone: function (hz, ms, o) { st.tones.push(hz); },
+    setSkin: function () {},
     field: function () { return field; },
     selectedText: function () { return ""; },
     textBefore: function (n) { return st.text.slice(Math.max(0, st.cur - n), st.cur); },
@@ -44,7 +83,11 @@ function loadMod(file, text, cur, opts) {
     toast: function (s) { st.toasts.push(s); }
   };
   var fakeConsole = { log: function () { st.log.push([].slice.call(arguments).join(" ")); } };
-  vm.runInNewContext(src, { kb: st.kb, console: fakeConsole }, { filename: file });
+  // Timers don't run on their own: call st.runTimers() to fire the pending ones.
+  var fakeSetTimeout = function (f) { st.timers.push(f); return st.timers.length; };
+  st.runTimers = function () { var t = st.timers; st.timers = []; t.forEach(function (f) { f(); }); };
+  vm.runInNewContext(src, { kb: st.kb, console: fakeConsole, setTimeout: fakeSetTimeout, clearTimeout: function () {} },
+    { filename: file });
 
   // Fire an event the way the keyboard would; returns the handler's result.
   st.fire = function (event, arg) { return st.handlers[event] ? st.handlers[event](arg) : undefined; };
@@ -69,4 +112,4 @@ function suite(title) {
   return s;
 }
 
-module.exports = { readManifest: readManifest, loadMod: loadMod, suite: suite };
+module.exports = { readManifest: readManifest, readPlugin: readPlugin, loadMod: loadMod, suite: suite };

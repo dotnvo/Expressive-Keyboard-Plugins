@@ -70,8 +70,16 @@ module.exports = function () {
         checkManifest(where, m, true);
       } else if (/\.json$/.test(f)) {
         found++;
-        try { checkManifest(where, JSON.parse(fs.readFileSync(path.join(full, f), "utf8")), false); }
-        catch (e) { err(where, "invalid JSON: " + e.message); }
+        var json;
+        try { json = JSON.parse(fs.readFileSync(path.join(full, f), "utf8")); }
+        catch (e) { return err(where, "invalid JSON: " + e.message); }
+        if (json && json.script !== undefined) {
+          var code = Array.isArray(json.script) ? json.script.join("\n") : json.script;
+          if (typeof code !== "string") return err(where, "script must be a string or an array of strings");
+          try { new vm.Script(code, { filename: where + " (script)" }); }
+          catch (e) { return err(where, "script syntax error: " + e.message); }
+        }
+        checkManifest(where, json, false);
       } else if (/\.zip$/.test(f)) {
         found++;
         warn(where, ".zip contents are not checked");

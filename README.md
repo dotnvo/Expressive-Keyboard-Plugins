@@ -8,8 +8,10 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | Plugin | What it does | Permissions | Download |
 |---|---|---|---|
 | [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
+| [Snowy Night](plugins/snowy-night/) | Christmas skin: frosted keys on a midnight sky, falling snow, sparkles, a passing sleigh | none | [snowy-night.json](plugins/snowy-night/snowy-night.json?raw=true) |
 
-Status: Smart Markdown Lists passes the mock tests and has been tested on a phone in several apps.
+Status: both pass the mock tests. Smart Markdown Lists has been tested on a phone in several apps; Snowy Night has not
+been tried on a phone yet.
 
 ## Installing a plugin
 
@@ -17,6 +19,7 @@ Status: Smart Markdown Lists passes the mock tests and has been tested on a phon
 2. Save the file, or select all of the text and copy it.
 3. In Expressive Keyboard, open **Settings → Plugins and mods** and import it **from a file** or **from the clipboard**.
 4. The keyboard lists the permissions the plugin asks for. Check them before you enable it.
+5. For a skin, tap **Apply style** in the plugin's card.
 
 Importing a newer version with the same id replaces the old one. Each plugin's folder has a README with its settings,
 permissions and known issues, and a CHANGELOG.
@@ -52,8 +55,9 @@ Conventions in this repo:
 ### Adding a plugin
 
 1. Create `plugins/<name>/` with the plugin file, `README.md` and `CHANGELOG.md`.
-2. For a mod, add `test/plugins/<name>.test.js` (see the existing one; `test/lib/mock-kb.js` is the fake `kb`, so
-   add any `kb` calls your mod needs to it).
+2. For anything with a script (a `.js` mod, or a `.json` plugin with a `script` field), add
+   `test/plugins/<name>.test.js` (see the existing ones). `test/lib/mock-kb.js` is the fake `kb`: add any `kb` calls
+   your plugin needs to it.
 3. Add a row to the table above.
 4. Run the tests.
 
@@ -73,13 +77,9 @@ every push and pull request. Passing tests are not a substitute for trying a mod
 
 Not started yet:
 
-- Obsidian Markdown toolbar: JSON with pinned wrap/insert actions
-- 3D printing symbols and shortcuts: `°` `±` `⌀` `µm`, and `;pla` → a print-settings line
-- Product-review shortcuts: a Pros/Cons/Verdict template and ★ ratings
-- 3D print calculator panel: filament grams ↔ meters, print cost, unit conversions
-- AI rewrite buttons using `kb.ai`
-- Now-playing media controls
 - Typing-speed (WPM) meter
+- Product-review shortcuts: a Pros/Cons/Verdict template and ★ ratings (on hold)
+- Now-playing media controls
 - A pixel pet that walks over the keys
 - Tilt-driven liquid or particle effects
 
