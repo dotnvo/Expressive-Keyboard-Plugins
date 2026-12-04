@@ -2,7 +2,7 @@
 {
   "id": "plugin.installer",
   "name": "Plugin Installer",
-  "version": "1.4",
+  "version": "1.5",
   "description": "Lists the plugins in the Expressive Keyboard Plugins collection that you don't have yet. Open Import by link, tap the 🧩 button, tap a plugin, and its link is typed into the box for you. Needs no permissions.",
   "icon": "🧩"
 }
@@ -31,7 +31,10 @@ var CATALOG = [
   { id: "deck.halls.christmas", name: "Deck the Halls", icon: "🎄", version: "1.3",
     file: "deck-the-halls/deck-the-halls.json", permissions: [],
     about: "Red-and-green Christmas skin: snow, twinkling lights, wreaths, swinging ornaments and confetti on Enter." },
-  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.4",
+  { id: "hollow.holidays", name: "Hollow Holidays", icon: "🎃", version: "1.0",
+    file: "hollow-holidays/hollow-holidays.json", permissions: [],
+    about: "Creepy-cute Halloween-meets-Christmas skin: a skeleton in a Santa hat, bats, a spider, ghosts and snow." },
+  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.5",
     file: "plugin-installer/plugin-installer.js", permissions: [],
     about: "This plugin: lists the plugins in this collection and types their links for you." }
 ];

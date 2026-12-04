@@ -7,10 +7,10 @@ link is typed into the **Import by link** box for you. No more finding and copyi
 |---|---|
 | File | [`plugin-installer.js`](plugin-installer.js) ([raw download](plugin-installer.js?raw=true)) |
 | id | `plugin.installer` |
-| Version | 1.4 ([changelog](CHANGELOG.md)) |
+| Version | 1.5 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (39 checks), and tested on a Samsung Galaxy S24 Ultra. |
+| Status | Passes the mock tests (43 checks), and tested on a Samsung Galaxy S24 Ultra. |
 
 ## Installing a plugin with it
 

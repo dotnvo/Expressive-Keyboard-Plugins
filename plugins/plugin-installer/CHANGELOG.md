@@ -1,5 +1,9 @@
 # Changelog: Plugin Installer
 
+## 1.5 (2026-12-04)
+
+- Adds Hollow Holidays to the list.
+
 ## 1.4 (2026-12-04)
 
 - Lists Deck the Halls 1.3.
