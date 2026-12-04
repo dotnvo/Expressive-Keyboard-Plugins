@@ -9,7 +9,7 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 |---|---|---|---|
 | [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
 
-Status: Smart Markdown Lists passes the mock tests but has not been tested on a real phone yet.
+Status: Smart Markdown Lists passes the mock tests and has been tested on a phone in several apps.
 
 ## Installing a plugin
 

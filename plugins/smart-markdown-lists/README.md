@@ -9,7 +9,7 @@ A mod that makes Enter continue Markdown lists, the way a desktop Markdown edito
 | Version | 1.0 ([changelog](CHANGELOG.md)) |
 | Permissions | `read_text` |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests. **Not yet tested on a real phone.** |
+| Status | Passes the mock tests. Tested on a phone in several apps. |
 
 ## What it does
 
@@ -50,12 +50,21 @@ To update, import the new version the same way. It has the same id, so it replac
 - `read_text`: reads the current line around the cursor, to see whether it is a list item. Nothing is stored or sent anywhere,
   and the mod does not use the network.
 
-## Known issues and things to check on a device
+## Tested on a phone
+
+- Bullets, numbered lists and checkboxes continue on Enter.
+- Enter on an empty item ends the list, and on an empty nested item moves it out one level.
+- Pressing Enter mid-word (while the word is still underlined) works.
+- The ⇤ and ⇥ toolbar buttons work.
+- It worked in several apps, and the Script log showed no errors.
+
+Checkboxes and numbered lists are most useful in note-taking apps that don't continue lists themselves. To keep the mod
+out of chat apps, list your note apps under **Only in these apps**.
+
+## Known issues
 
 - Some apps handle Enter themselves (for example, a chat app that sends on Enter). The mod may not fire in those, or may
-  fight with the app.
-- The word being typed (the underlined composing text) is committed before the mod edits the line. It may behave oddly
-  if the keyboard is mid-word when Enter is pressed.
+  fight with the app. Use **Only in these apps** if that happens.
 
 If something goes wrong, open the mod's card and check **Script log** for errors.
 
