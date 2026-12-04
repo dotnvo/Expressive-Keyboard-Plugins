@@ -1,5 +1,9 @@
 # Changelog: Plugin Installer
 
+## 1.4 (2026-12-04)
+
+- Lists Deck the Halls 1.3.
+
 ## 1.3 (2026-12-04)
 
 - Lists Deck the Halls 1.2.

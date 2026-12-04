@@ -1,5 +1,10 @@
 # Changelog: Deck the Halls
 
+## 1.3 (2026-12-04)
+
+- Falling snow, the same as Snowy Night's, with its own **Snow** tab: on/off, amount, speed, in front of or behind
+  the keys. Included in the presets.
+
 ## 1.2 (2026-12-04)
 
 - Space bar shows 🎄 🎁 ⛄ instead of "Xmas".

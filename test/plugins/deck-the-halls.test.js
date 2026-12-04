@@ -94,6 +94,14 @@ module.exports = function () {
   turnOff.fire("option", { id: "ornaments", value: false });
   s.check("switching everything off clears the overlay", turnOff.overlay, null);
 
+  // Snow.
+  s.check("snow falls by default", !!st.systems.snow, true);
+  s.check("snow spawns inside the keyboard and wraps", st.systems.snow.rateY === 0 && st.systems.snow.bounds === "wrap", true);
+  s.check("snow in front of the keys by default", st.systems.snow.layer, "overlay");
+  s.check("snow behind the keys", load({ snow_layer: "behind" }).systems.snow.layer, "background");
+  s.check("snow off", load({ snow: false }).systems.snow, undefined);
+  s.check("more snow", load({ snow_amount: 8 }).systems.snow.rate > st.systems.snow.rate, true);
+
   // Another plugin's style applied: no decorations, unless mixing is allowed.
   var other = load();
   other.fire("frame", 33);
@@ -101,6 +109,7 @@ module.exports = function () {
   other.fire("frame", 1000);
   s.check("another style applied: decorations go away", other.overlay, null);
   s.check("...glitter too", other.systems.glitter, undefined);
+  s.check("...and snow", other.systems.snow, undefined);
   other.enter();
   s.check("...no confetti on Enter", other.emits.length, 0);
   other.prefs.skin_plugin = "deck.halls.christmas";

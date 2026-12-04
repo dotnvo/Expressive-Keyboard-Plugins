@@ -1,20 +1,21 @@
 # Deck the Halls
 
 A red-and-green Christmas skin. Evergreen keys with a thin gold edge and cream letters, cranberry function keys, a
-candy-cane Enter key, and 🎄 🎁 ⛄ on the space bar. A string of twinkling lights hangs along the top between two
+candy-cane Enter key, and 🎄 🎁 ⛄ on the space bar. Snow falls, a string of twinkling lights hangs along the top between two
 wreaths, with ornaments that sway and swing when you press space or Enter.
 
 | | |
 |---|---|
 | File | [`deck-the-halls.json`](deck-the-halls.json) ([raw download](deck-the-halls.json?raw=true)) |
 | id | `deck.halls.christmas` |
-| Version | 1.2 ([changelog](CHANGELOG.md)) |
+| Version | 1.3 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (30 checks). **Not yet tried on a phone.** |
+| Status | Passes the mock tests (37 checks). **Not yet tried on a phone.** |
 
 ## What moves
 
+- **Snow:** the same snowfall as [Snowy Night](../snowy-night/), with its own amount, speed and position.
 - **Lights:** a string of red, green, gold and warm-white bulbs drapes across the top in gentle swags. Pick
   **Twinkle**, **Chase** or **Steady**, and how fast.
 - **Wreaths:** one in each top corner, with a red bow.
@@ -35,6 +36,10 @@ Everything sits in a thin band along the top edge of the keyboard, so the letter
 | | Lights: Twinkle, Chase or Steady | Twinkle |
 | | Twinkle speed (1–10) | 4 |
 | | Wreaths in the top corners | on |
+| Snow | Falling snow | on |
+| | How much snow (1–10) | 4 |
+| | Fall speed (1–10) | 4 |
+| | Snow position: in front of the keys (see-through) or behind them | in front |
 | Ornaments | Hanging ornaments | on |
 | | How many (1–5) | 3 |
 | | Swing when you press space, Enter or backspace | on |
@@ -42,13 +47,19 @@ Everything sits in a thin band along the top edge of the keyboard, so the letter
 | | Confetti on Enter | on |
 | | Sleigh bells on Enter | off |
 
-**Presets:** Festive (the defaults), Calm (steady lights, still ornaments, no glitter or confetti), and Still (the skin
+**Presets:** Festive (the defaults), Calm (light snow, steady lights, still ornaments, no glitter or confetti), and Still (the skin
 only, no decorations).
 
 **Only animate while this style is applied** (on by default): every switched-on plugin runs its animations, whichever
 style is applied. With this on, the lights, wreaths and ornaments go away while another style, such as Snowy Night, is
 applied, and come back within a second when you apply Deck the Halls again. Switch it off to keep them over another
 style. To mix both Christmas plugins, switch it off in the one whose style *isn't* applied.
+
+## No period key on the letters?
+
+That's a keyboard setting, not part of the skin, and it applies to every style. In Expressive Keyboard's settings, open
+**Keys & buttons** and set **Key right of space** to **.** (and **Key left of space** to **,** if you like). To make
+room, turn off **Language key**: you can still change language by swiping the space bar.
 
 ## Install
 
