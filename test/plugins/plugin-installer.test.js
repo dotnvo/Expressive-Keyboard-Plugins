@@ -50,10 +50,9 @@ module.exports = function () {
   s.check("1.0 not newer than 1.0", newer("1.0", "1.0"), false);
   s.check("1.0.1 newer than 1.0", newer("1.0.1", "1.0"), true);
 
-  // Toolbar button opens the panel.
-  s.check("toolbar button", st.buttons.open.toolbar, true);
-  st.buttons.open.onClick();
-  s.check("button opens the panel", st.panel, "plugin:plugin.installer/catalog");
+  // Only the panel: the keyboard's own 🧩 button lists it, so no extra button.
+  s.check("adds no button of its own", Object.keys(st.buttons).length, 0);
+  s.check("adds the Install plugins panel", st.panels.catalog.title, "Install plugins");
 
   // Nothing installed but the installer: everything else is offered.
   st.mods = [{ id: "plugin.installer", name: "Plugin Installer", version: self }];
@@ -89,7 +88,7 @@ module.exports = function () {
   // Tapping a plugin types its link, replacing what's in the box.
   var t = mock.loadMod(FILE, "https://old.example/link", null);
   t.mods = [];
-  t.buttons.open.onClick();
+  t.kb.openPanel("plugin:plugin.installer/catalog");
   var first = cards(t.panels.catalog.render())[0];
   cardButton(first).onClick();
   s.check("types the link, replacing the old one", t.text,

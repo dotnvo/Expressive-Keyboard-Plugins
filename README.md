@@ -12,7 +12,7 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | [Deck the Halls](plugins/deck-the-halls/) | Red-and-green Christmas skin: snow, twinkling lights, wreaths, swinging ornaments, confetti on Enter | none | [deck-the-halls.json](plugins/deck-the-halls/deck-the-halls.json?raw=true) |
 | [Hollow Holidays](plugins/hollow-holidays/) | Creepy-cute Halloween-meets-Christmas skin: a skeleton in a Santa hat, bats across the moon, a spider on backspace, ghosts on Enter, snow | none | [hollow-holidays.json](plugins/hollow-holidays/hollow-holidays.json?raw=true) |
 | [Clean Links](plugins/clean-links/) | Copy a link with tracking junk, get a "Paste clean link" chip; shortens Amazon links | `clipboard` | [clean-links.js](plugins/clean-links/clean-links.js?raw=true) |
-| [Plugin Installer](plugins/plugin-installer/) | A 🧩 toolbar button listing the plugins here you don't have yet; tap one to type its link into Import by link | none | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
+| [Plugin Installer](plugins/plugin-installer/) | An **Install plugins** list under 🧩 showing the plugins here you don't have yet; tap one to type its link into Import by link | none | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
 
 Status: all pass the mock tests. All but Deck the Halls and Hollow Holidays have been tested on a phone; Deck the
 Halls is partly tested, and Hollow Holidays is new.
@@ -27,7 +27,7 @@ Install by link. That's what lets the app update the plugin for you later.
 4. For a skin, tap **Apply style** in the plugin's card.
 
 Easier: install the [Plugin Installer](plugins/plugin-installer/) once this way. After that, open **Import by link**,
-tap the 🧩 button on the keyboard and pick a plugin, and its link is typed in for you.
+tap 🧩 on the keyboard, then **Install plugins**, and pick a plugin, and its link is typed in for you.
 
 **Updating:** the app remembers the link a plugin came from. Tap **Check plugin updates** in **Settings → Plugins and
 mods** and it offers any plugin whose version has gone up. After a new version is pushed, give GitHub about 5 minutes

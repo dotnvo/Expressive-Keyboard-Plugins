@@ -1,5 +1,9 @@
 # Changelog: Plugin Installer
 
+## 1.6 (2026-12-04)
+
+- Removes the extra "Install plugins" button. The list opens from the keyboard's 🧩 button, as **Install plugins**.
+
 ## 1.5 (2026-12-04)
 
 - Adds Hollow Holidays to the list.

@@ -64,7 +64,7 @@ room, turn off **Language key**: you can still change language by swiping the sp
 ## Install
 
 Install by link, so the app can update it for you later. With the [Plugin Installer](../plugin-installer/), open
-**Import by link**, tap 🧩 and pick **Deck the Halls**. Without it:
+**Import by link**, tap 🧩, then **Install plugins**, and pick **Deck the Halls**. Without it:
 
 1. In Expressive Keyboard, go to **Settings → Plugins and mods** and tap **Import by link**.
 2. Paste this link:

@@ -56,7 +56,7 @@ a second when you apply Hollow Holidays again. Switch it off to keep them over a
 ## Install
 
 Install by link, so the app can update it for you later. With the [Plugin Installer](../plugin-installer/), open
-**Import by link**, tap 🧩 and pick **Hollow Holidays**. Without it:
+**Import by link**, tap 🧩, then **Install plugins**, and pick **Hollow Holidays**. Without it:
 
 1. In Expressive Keyboard, go to **Settings → Plugins and mods** and tap **Import by link**.
 2. Paste this link:

@@ -1,13 +1,13 @@
 # Plugin Installer
 
-A 🧩 button on the keyboard's toolbar that lists the plugins in this collection you don't have yet. Tap one, and its
+An **Install plugins** list, under the keyboard's 🧩 button, that shows the plugins in this collection you don't have yet. Tap one, and its
 link is typed into the **Import by link** box for you. No more finding and copying links.
 
 | | |
 |---|---|
 | File | [`plugin-installer.js`](plugin-installer.js) ([raw download](plugin-installer.js?raw=true)) |
 | id | `plugin.installer` |
-| Version | 1.5 ([changelog](CHANGELOG.md)) |
+| Version | 1.6 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
 | Status | Passes the mock tests (43 checks), and tested on a Samsung Galaxy S24 Ultra. |
@@ -16,7 +16,7 @@ link is typed into the **Import by link** box for you. No more finding and copyi
 
 1. In Expressive Keyboard, open **Settings → Plugins and mods** and tap **Import by link**. The keyboard opens for the
    link box.
-2. Tap the **🧩** button on the keyboard's toolbar. A list of plugins you don't have yet appears.
+2. Tap **🧩** on the keyboard's toolbar, then **Install plugins**. A list of plugins you don't have yet appears.
 3. Tap **Type link** on the one you want. Its link is typed into the box, replacing anything already there.
 4. Tap **Download**, check the permissions, and install.
 
@@ -58,7 +58,7 @@ None. Typing into the box needs no permission, and checking which plugins are ru
 
 ## Things to check on a phone
 
-- Does the 🧩 button appear on the toolbar, and does it open the list?
+- Does **Install plugins** appear under 🧩, and does it open the list?
 - With **Import by link** open, does tapping **Type link** fill the box, and does **Download** then work?
 - Does a second install replace the previous link in the box instead of adding to it?
 - Are plugins you have installed and switched on hidden?
