@@ -2,7 +2,7 @@
 {
   "id": "plugin.installer",
   "name": "Plugin Installer",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Lists the plugins in the Expressive Keyboard Plugins collection that you don't have yet. Open Import by link, tap the 🧩 button, tap a plugin, and its link is typed into the box for you. Needs no permissions.",
   "icon": "🧩"
 }
@@ -22,16 +22,16 @@ var CATALOG = [
   { id: "smart.markdown.lists", name: "Smart Markdown Lists", icon: "📝", version: "1.0",
     file: "smart-markdown-lists/smart-markdown-lists.js", permissions: ["read_text"],
     about: "Enter continues bullets, checkboxes and numbered lists; indent and outdent buttons." },
-  { id: "snowy.night.christmas", name: "Snowy Night", icon: "❄️", version: "1.3",
+  { id: "snowy.night.christmas", name: "Snowy Night", icon: "❄️", version: "1.4",
     file: "snowy-night/snowy-night.json", permissions: [],
     about: "Christmas skin: frosted keys on a midnight sky, falling snow, sparkles and a passing sleigh." },
   { id: "clean.links", name: "Clean Links", icon: "🔗", version: "1.0",
     file: "clean-links/clean-links.js", permissions: ["clipboard"],
     about: "Copy a link with tracking junk and get a \"Paste clean link\" chip. Shortens Amazon links." },
-  { id: "deck.halls.christmas", name: "Deck the Halls", icon: "🎄", version: "1.0",
+  { id: "deck.halls.christmas", name: "Deck the Halls", icon: "🎄", version: "1.1",
     file: "deck-the-halls/deck-the-halls.json", permissions: [],
     about: "Red-and-green Christmas skin: twinkling lights, wreaths, swinging ornaments and confetti on Enter." },
-  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.1",
+  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.2",
     file: "plugin-installer/plugin-installer.js", permissions: [],
     about: "This plugin: lists the plugins in this collection and types their links for you." }
 ];

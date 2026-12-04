@@ -1,5 +1,10 @@
 # Changelog: Snowy Night
 
+## 1.4 (2026-12-04)
+
+- New setting, on by default: **Only animate while this style is applied**. The snow, sparkles and sleigh stop while
+  another plugin's style is applied, such as Deck the Halls, instead of running over it. Switch it off to mix them.
+
 ## 1.3 (2026-12-05)
 
 - Fixed: snow sometimes didn't fall until the keyboard was closed and reopened. Right after the keyboard appears it can

@@ -65,7 +65,7 @@ module.exports = function () {
   // Installed ones are hidden, older ones offered as updates.
   st.mods = [
     { id: "plugin.installer", name: "Plugin Installer", version: self },
-    { id: "snowy.night.christmas", name: "Snowy Night", version: "1.3" },
+    { id: "snowy.night.christmas", name: "Snowy Night", version: catalog.filter(function (p) { return p.name === "Snowy Night"; })[0].version },
     { id: "clean.links", name: "Clean Links", version: "0.9" }
   ];
   var els = panel.render();

@@ -94,6 +94,25 @@ module.exports = function () {
   turnOff.fire("option", { id: "ornaments", value: false });
   s.check("switching everything off clears the overlay", turnOff.overlay, null);
 
+  // Another plugin's style applied: no decorations, unless mixing is allowed.
+  var other = load();
+  other.fire("frame", 33);
+  other.prefs.skin_plugin = "snowy.night.christmas";
+  other.fire("frame", 1000);
+  s.check("another style applied: decorations go away", other.overlay, null);
+  s.check("...glitter too", other.systems.glitter, undefined);
+  other.enter();
+  s.check("...no confetti on Enter", other.emits.length, 0);
+  other.prefs.skin_plugin = "deck.halls.christmas";
+  other.fire("frame", 1000);
+  other.fire("frame", 33);
+  s.check("own style applied again: decorations come back", ofType(other, "pixels").length, 2);
+  var mix = load({ only_own_style: false });
+  mix.prefs.skin_plugin = "snowy.night.christmas";
+  mix.fire("show");
+  mix.fire("frame", 33);
+  s.check("mixing allowed: decorates over another style", ofType(mix, "pixels").length, 2);
+
   // The keyboard can report a width of 0 right after it appears; the decorations catch up.
   var size = { width: 0, height: 0 };
   var late = load(null, size);

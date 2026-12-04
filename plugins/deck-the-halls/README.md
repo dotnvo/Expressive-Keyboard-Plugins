@@ -1,17 +1,17 @@
 # Deck the Halls
 
 A red-and-green Christmas skin. Evergreen keys with a thin gold edge and cream letters, cranberry function keys, a
-candy-cane Enter key and a "Merry Christmas" space bar. A string of twinkling lights hangs along the top between two
+candy-cane Enter key, and "Xmas" on the space bar. A string of twinkling lights hangs along the top between two
 wreaths, with ornaments that sway and swing when you press space or Enter.
 
 | | |
 |---|---|
 | File | [`deck-the-halls.json`](deck-the-halls.json) ([raw download](deck-the-halls.json?raw=true)) |
 | id | `deck.halls.christmas` |
-| Version | 1.0 ([changelog](CHANGELOG.md)) |
+| Version | 1.1 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (25 checks). **Not yet tried on a phone.** |
+| Status | Passes the mock tests (30 checks). **Not yet tried on a phone.** |
 
 ## What moves
 
@@ -30,6 +30,7 @@ Everything sits in a thin band along the top edge of the keyboard, so the letter
 
 | Tab | Setting | Default |
 |---|---|---|
+| Style | Only animate while this style is applied | on |
 | Lights | String of lights along the top | on |
 | | Lights: Twinkle, Chase or Steady | Twinkle |
 | | Twinkle speed (1–10) | 4 |
@@ -44,6 +45,11 @@ Everything sits in a thin band along the top edge of the keyboard, so the letter
 **Presets:** Festive (the defaults), Calm (steady lights, still ornaments, no glitter or confetti), and Still (the skin
 only, no decorations).
 
+**Only animate while this style is applied** (on by default): every switched-on plugin runs its animations, whichever
+style is applied. With this on, the lights, wreaths and ornaments go away while another style, such as Snowy Night, is
+applied, and come back within a second when you apply Deck the Halls again. Switch it off to keep them over another
+style. To mix both Christmas plugins, switch it off in the one whose style *isn't* applied.
+
 ## Install
 
 Install by link, so the app can update it for you later. With the [Plugin Installer](../plugin-installer/), open
@@ -56,8 +62,8 @@ Install by link, so the app can update it for you later. With the [Plugin Instal
    ```
 3. Enable it, then tap **Apply style** in its card.
 
-Only one skin is active at a time, so applying this one replaces Snowy Night's look. Snowy Night's snow and sleigh
-keep running if it's still switched on; switch it off to have just this one.
+Only one style is applied at a time. You can keep Snowy Night switched on as well: each one animates only while its
+own style is applied (see the setting above).
 
 ## Permissions
 
@@ -68,7 +74,6 @@ None.
 - Are the letters easy to read on the green keys?
 - Do the lights and wreaths sit along the top without covering the top row's letters?
 - Do the ornaments hang between keys, and swing when you press space?
-- Does "Merry Christmas" fit on the space bar?
 - Is the Script log in the plugin's card free of errors?
 
 ## Screenshots

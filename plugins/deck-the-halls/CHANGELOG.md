@@ -1,5 +1,11 @@
 # Changelog: Deck the Halls
 
+## 1.1 (2026-12-04)
+
+- New setting, on by default: **Only animate while this style is applied**. The decorations go away while another
+  plugin's style is applied, such as Snowy Night, instead of drawing over it. Switch it off to mix them.
+- Space bar now says "Xmas": "Merry Christmas" didn't fit.
+
 ## 1.0 (2026-12-04)
 
 First release.

@@ -99,5 +99,22 @@ module.exports = function () {
   now.fire("hide");
   s.check("hiding the keyboard clears the sleigh", now.overlay, null);
 
+  // Another plugin's style applied: no snow or sleigh, unless mixing is allowed.
+  var other = load();
+  other.prefs.skin_plugin = "deck.halls.christmas";
+  other.fire("frame", 1000);
+  s.check("another style applied: snow stops", other.systems.snow, undefined);
+  other.enter();
+  s.check("...no burst on Enter", other.emits.length, 0);
+  for (var k = 0; k < 40; k++) other.fire("frame", 1000);
+  s.check("...no sleigh", other.overlay, null);
+  other.prefs.skin_plugin = "snowy.night.christmas";
+  other.fire("frame", 1000);
+  s.check("own style applied again: snow comes back", !!other.systems.snow, true);
+  var mix = load({ only_own_style: false });
+  mix.prefs.skin_plugin = "deck.halls.christmas";
+  mix.fire("show");
+  s.check("mixing allowed: snows over another style", !!mix.systems.snow, true);
+
   return s;
 };

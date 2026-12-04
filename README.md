@@ -13,8 +13,8 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | [Clean Links](plugins/clean-links/) | Copy a link with tracking junk, get a "Paste clean link" chip; shortens Amazon links | `clipboard` | [clean-links.js](plugins/clean-links/clean-links.js?raw=true) |
 | [Plugin Installer](plugins/plugin-installer/) | A 🧩 toolbar button listing the plugins here you don't have yet; tap one to type its link into Import by link | none | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
 
-Status: all pass the mock tests. Smart Markdown Lists, Snowy Night and Clean Links have been tested on a phone; Deck the
-Halls and Plugin Installer haven't yet.
+Status: all pass the mock tests. All but Deck the Halls have been tested on a phone; Deck the Halls is partly
+tested.
 
 ## Installing a plugin
 

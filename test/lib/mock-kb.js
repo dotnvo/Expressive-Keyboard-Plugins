@@ -87,6 +87,8 @@ function loadMod(file, text, cur, opts) {
     closePanel: function () { st.panel = "keyboard"; },
     refresh: function () {},
     replaceAll: function (s) { st.text = s; st.cur = s.length; },
+    // Keyboard settings; st.prefs.skin_plugin is the applied style (this plugin's own, if it has one).
+    settings: { get: function (k) { return st.prefs[k]; }, set: function (k, v) { st.prefs[k] = v; return true; } },
     // Enabled mods with a script; tests set st.mods.
     mods: function () { return st.mods; },
     // Suggestion bar: st.suggestions is what's shown; st.pickSuggestion(i) taps one.
@@ -101,6 +103,7 @@ function loadMod(file, text, cur, opts) {
     util: { now: function () { return st.clock; } }
   };
   st.panels = {}; st.panel = "keyboard"; st.mods = [];
+  st.prefs = { skin_plugin: manifest.skin ? manifest.id : "" };
   st.suggestions = []; st.onPick = null; st.clipboard = null; st.copies = []; st.clock = 1000000;
   st.pickSuggestion = function (i) {
     var w = st.suggestions[i || 0];

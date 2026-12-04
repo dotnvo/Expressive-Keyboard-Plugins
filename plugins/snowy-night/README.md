@@ -7,7 +7,7 @@ over the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh
 |---|---|
 | File | [`snowy-night.json`](snowy-night.json) ([raw download](snowy-night.json?raw=true)) |
 | id | `snowy.night.christmas` |
-| Version | 1.3 ([changelog](CHANGELOG.md)) |
+| Version | 1.4 ([changelog](CHANGELOG.md)) |
 | Permissions | **None** |
 | Engine | Rhino (default) |
 | Status | Passes the mock tests, and tested on a Samsung Galaxy S24 Ultra. |
@@ -30,6 +30,7 @@ In the mod's card under **Settings → Plugins and mods**:
 
 | Tab | Setting | Default |
 |---|---|---|
+| Style | Only animate while this style is applied | on |
 | Snow | Falling snow | on |
 | | How much snow (1–10) | 4 |
 | | Fall speed (1–10) | 4 |
@@ -43,6 +44,10 @@ In the mod's card under **Settings → Plugins and mods**:
 | | Every how many minutes (1–15) | 3 |
 | | Send the sleigh (button): it flies a moment after the keyboard is next on screen | |
 | Presets | Festive (default), Calm (light snow only), Still (skin only, no animation) | |
+
+**Only animate while this style is applied** (on by default): every switched-on plugin runs its animations, whichever
+style is applied. With this on, the snow and sleigh stop while another style, such as Deck the Halls, is applied, and
+come back within a second when you apply Snowy Night again. Switch it off to keep snow falling over another style.
 
 ## Install
 

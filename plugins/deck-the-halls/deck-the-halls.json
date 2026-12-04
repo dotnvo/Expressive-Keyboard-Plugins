@@ -1,10 +1,21 @@
 {
   "id": "deck.halls.christmas",
   "name": "Deck the Halls",
-  "version": "1.0",
+  "version": "1.1",
   "description": "A red-and-green Christmas skin: evergreen keys with a gold edge, cranberry function keys and a candy-cane Enter. Twinkling lights and two wreaths hang along the top, ornaments swing when you press space or Enter, glitter follows your finger and Enter bursts into confetti. Needs no permissions.",
   "icon": "🎄",
   "config": [
+    {
+      "type": "tab",
+      "title": "Style"
+    },
+    {
+      "id": "only_own_style",
+      "title": "Only animate while this style is applied",
+      "type": "toggle",
+      "default": true,
+      "description": "Switch off to keep the animations running over another plugin's style, e.g. lights and ornaments over Snowy Night."
+    },
     {
       "type": "tab",
       "title": "Lights"
@@ -227,9 +238,8 @@
         "pressedBackground": "#C22A39"
       },
       "space": {
-        "label": "Merry Christmas",
+        "label": "Xmas",
         "text": "#F7D78B",
-        "fontScale": 0.8,
         "italic": true
       },
       "enter": {
@@ -313,6 +323,13 @@
     "var drawing = false;          // whether the overlay currently shows something",
     "",
     "function cfg(id) { return kb.config(id); }",
+    "",
+    "// Every switched-on plugin runs its script, whichever style is applied. Unless the user wants",
+    "// to mix, animate only while this plugin's own style is the applied one.",
+    "var active = true;",
+    "function styleOk() {",
+    "  return !cfg('only_own_style') || kb.settings.get('skin_plugin') === 'deck.halls.christmas';",
+    "}",
     "",
     "// Height of the wire at x: one gentle swag every ~140 dp.",
     "function swags() { return Math.max(1, Math.round(size.width / 140)); }",
@@ -439,6 +456,13 @@
     "",
     "function apply() {",
     "  size = kb.keyboardSize() || { width: 0, height: 0 };",
+    "  active = styleOk();",
+    "  if (!active) {",
+    "    kb.particles.remove('glitter'); kb.particles.remove('confetti');",
+    "    bulbs = []; ornaments = []; drawnWidth = 0;",
+    "    if (drawing) { kb.clearOverlay(); drawing = false; }",
+    "    return;",
+    "  }",
     "  layout();",
     "  applyParticles();",
     "  draw();",
@@ -449,12 +473,15 @@
     "  sinceSizeCheck += dt;",
     "  if (sinceSizeCheck < 1000) return;",
     "  sinceSizeCheck = 0;",
+    "  if (styleOk() !== active) { apply(); return; }",
+    "  if (!active) return;",
     "  var w = (kb.keyboardSize() || {}).width || 0;",
     "  if (w > 0 && w !== drawnWidth) apply();",
     "}",
     "",
     "kb.on('frame', function (dt) {",
     "  checkSize(dt);",
+    "  if (!active) return;",
     "  if (!cfg('lights') && !cfg('ornaments')) return;",
     "  clock += dt;",
     "  if (cfg('ornaments')) swing(dt);",
@@ -462,6 +489,7 @@
     "});",
     "",
     "kb.on('enter', function () {",
+    "  if (!active) return;",
     "  if (cfg('enter_burst')) {",
     "    var r = kb.keyRect('enter');",
     "    if (r) kb.particles.emit('confetti', { count: 30, x: r.x, y: r.y, w: r.w, h: r.h / 2, speed: 250, angle: 270, spread: 140 });",
@@ -474,8 +502,8 @@
     "  kick(3);",
     "  // Returns nothing, so Enter still works as normal.",
     "});",
-    "kb.on('space', function () { kick(1.6); });",
-    "kb.on('backspace', function () { kick(1); });",
+    "kb.on('space', function () { if (active) kick(1.6); });",
+    "kb.on('backspace', function () { if (active) kick(1); });",
     "",
     "kb.on('option', apply);",
     "kb.on('show', apply);",
