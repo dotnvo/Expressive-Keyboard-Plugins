@@ -1,14 +1,14 @@
 # Deck the Halls
 
 A red-and-green Christmas skin. Evergreen keys with a thin gold edge and cream letters, cranberry function keys, a
-candy-cane Enter key, and "Xmas" on the space bar. A string of twinkling lights hangs along the top between two
+candy-cane Enter key, and 🎄 🎁 ⛄ on the space bar. A string of twinkling lights hangs along the top between two
 wreaths, with ornaments that sway and swing when you press space or Enter.
 
 | | |
 |---|---|
 | File | [`deck-the-halls.json`](deck-the-halls.json) ([raw download](deck-the-halls.json?raw=true)) |
 | id | `deck.halls.christmas` |
-| Version | 1.1 ([changelog](CHANGELOG.md)) |
+| Version | 1.2 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
 | Status | Passes the mock tests (30 checks). **Not yet tried on a phone.** |

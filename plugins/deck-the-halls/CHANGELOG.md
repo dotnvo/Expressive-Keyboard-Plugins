@@ -1,5 +1,9 @@
 # Changelog: Deck the Halls
 
+## 1.2 (2026-12-04)
+
+- Space bar shows 🎄 🎁 ⛄ instead of "Xmas".
+
 ## 1.1 (2026-12-04)
 
 - New setting, on by default: **Only animate while this style is applied**. The decorations go away while another

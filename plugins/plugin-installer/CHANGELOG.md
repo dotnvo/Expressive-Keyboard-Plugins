@@ -1,5 +1,9 @@
 # Changelog: Plugin Installer
 
+## 1.3 (2026-12-04)
+
+- Lists Deck the Halls 1.2.
+
 ## 1.2 (2026-12-04)
 
 - Lists Snowy Night 1.4 and Deck the Halls 1.1.

@@ -1,7 +1,7 @@
 {
   "id": "deck.halls.christmas",
   "name": "Deck the Halls",
-  "version": "1.1",
+  "version": "1.2",
   "description": "A red-and-green Christmas skin: evergreen keys with a gold edge, cranberry function keys and a candy-cane Enter. Twinkling lights and two wreaths hang along the top, ornaments swing when you press space or Enter, glitter follows your finger and Enter bursts into confetti. Needs no permissions.",
   "icon": "🎄",
   "config": [
@@ -238,9 +238,8 @@
         "pressedBackground": "#C22A39"
       },
       "space": {
-        "label": "Xmas",
-        "text": "#F7D78B",
-        "italic": true
+        "label": "🎄 🎁 ⛄",
+        "text": "#F7D78B"
       },
       "enter": {
         "background": {

@@ -2,7 +2,7 @@
 {
   "id": "plugin.installer",
   "name": "Plugin Installer",
-  "version": "1.2",
+  "version": "1.3",
   "description": "Lists the plugins in the Expressive Keyboard Plugins collection that you don't have yet. Open Import by link, tap the 🧩 button, tap a plugin, and its link is typed into the box for you. Needs no permissions.",
   "icon": "🧩"
 }
@@ -28,10 +28,10 @@ var CATALOG = [
   { id: "clean.links", name: "Clean Links", icon: "🔗", version: "1.0",
     file: "clean-links/clean-links.js", permissions: ["clipboard"],
     about: "Copy a link with tracking junk and get a \"Paste clean link\" chip. Shortens Amazon links." },
-  { id: "deck.halls.christmas", name: "Deck the Halls", icon: "🎄", version: "1.1",
+  { id: "deck.halls.christmas", name: "Deck the Halls", icon: "🎄", version: "1.2",
     file: "deck-the-halls/deck-the-halls.json", permissions: [],
     about: "Red-and-green Christmas skin: twinkling lights, wreaths, swinging ornaments and confetti on Enter." },
-  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.2",
+  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.3",
     file: "plugin-installer/plugin-installer.js", permissions: [],
     about: "This plugin: lists the plugins in this collection and types their links for you." }
 ];
