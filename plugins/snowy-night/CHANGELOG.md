@@ -1,5 +1,13 @@
 # Changelog: Snowy Night
 
+## 1.1 (2026-12-04)
+
+- Fixed: no snow appeared. Flakes were created just above the keyboard's top edge, and the keyboard removes particles
+  outside its area, so every flake vanished at once. They now start inside the keyboard and wrap from bottom to top.
+- Snow is now drawn in front of the keys by default, smaller and see-through, because glass keys hide anything behind
+  them. New **Snow position** setting to put it back behind the keys.
+- **Snow settles on top of keys** is now off by default, so flakes fall past the keys.
+
 ## 1.0 (2026-12-04)
 
 First release.

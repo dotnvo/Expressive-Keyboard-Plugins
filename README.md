@@ -10,8 +10,8 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
 | [Snowy Night](plugins/snowy-night/) | Christmas skin: frosted keys on a midnight sky, falling snow, sparkles, a passing sleigh | none | [snowy-night.json](plugins/snowy-night/snowy-night.json?raw=true) |
 
-Status: both pass the mock tests. Smart Markdown Lists has been tested on a phone in several apps; Snowy Night has not
-been tried on a phone yet.
+Status: both pass the mock tests. Smart Markdown Lists has been tested on a phone in several apps; Snowy Night's skin,
+sparkles and sleigh work on a phone, and its snow fix (1.1) is waiting to be tried.
 
 ## Installing a plugin
 

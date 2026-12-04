@@ -17,9 +17,17 @@ module.exports = function () {
   s.check("asks for no permissions", JSON.stringify(m.permissions || []), "[]");
   s.check("has a skin", typeof m.skin, "object");
   s.check("defaults: snow, sparkles, burst systems", Object.keys(st.systems).sort().join(","), "burst,snow,sparkle");
-  s.check("snow is behind the keys", st.systems.snow.layer || "background", "background");
-  s.check("snow spans keyboard width", st.systems.snow.rateW, 400);
-  s.check("snow amount sets max", st.systems.snow.max, 320);
+  var snow = st.systems.snow;
+  s.check("snow is in front of the keys by default", snow.layer, "overlay");
+  s.check("snow spans keyboard width", snow.rateW, 400);
+  s.check("snow amount sets max", snow.max, 320);
+  // The keyboard kills particles outside its area (y < 0 with bounds "kill"), so the
+  // spawn strip must be inside it. v1.0 spawned at y -6 and no snow ever appeared.
+  s.check("snow spawns inside the keyboard", snow.rateY >= 0 && snow.rateY + snow.rateH <= 260, true);
+  s.check("snow wraps instead of dying at the edges", snow.bounds, "wrap");
+  s.check("snow falls past keys by default", snow.collideKeys, false);
+  var behind = load({ snow_layer: "behind" });
+  s.check("snow can go behind the keys", behind.systems.snow.layer, "background");
 
   // Every config id the script reads must exist in the manifest.
   var ids = {};

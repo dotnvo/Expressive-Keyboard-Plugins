@@ -1,8 +1,8 @@
 {
   "id": "snowy.night.christmas",
   "name": "Snowy Night",
-  "version": "1.0",
-  "description": "A Christmas skin: midnight-blue sky, frosted-glass keys and warm gold lights. Snow drifts down behind the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh flies past now and then. Needs no permissions.",
+  "version": "1.1",
+  "description": "A Christmas skin: midnight-blue sky, frosted-glass keys and warm gold lights. Snow drifts down over the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh flies past now and then. Needs no permissions.",
   "icon": "❄",
   "config": [
     {
@@ -36,12 +36,29 @@
       "showIf": "snow"
     },
     {
-      "id": "snow_keys",
-      "title": "Snow lands on the keys",
-      "type": "toggle",
-      "default": true,
+      "id": "snow_layer",
+      "title": "Snow position",
+      "type": "choice",
+      "default": "front",
       "showIf": "snow",
-      "description": "Flakes bounce off and rest on the tops of keys. The snow is always drawn behind the keys."
+      "choices": [
+        {
+          "id": "front",
+          "title": "In front of the keys (see-through)"
+        },
+        {
+          "id": "behind",
+          "title": "Behind the keys (only shows between them)"
+        }
+      ]
+    },
+    {
+      "id": "snow_keys",
+      "title": "Snow settles on top of keys",
+      "type": "toggle",
+      "default": false,
+      "showIf": "snow",
+      "description": "Flakes stop on the tops of keys instead of falling past them."
     },
     {
       "type": "tab",
@@ -278,11 +295,17 @@
     "function applySnow() {",
     "  if (!cfg('snow') || size.width <= 0) { kb.particles.remove('snow'); return; }",
     "  var amount = cfg('snow_amount'), speed = cfg('snow_speed');",
+    "  var front = cfg('snow_layer') !== 'behind';",
+    "  // Flakes spawn in a strip along the top edge, inside the keyboard: the keyboard kills",
+    "  // particles at y < 0. They wrap from the bottom back to the top, so the snow keeps falling.",
+    "  // In front of the keys they are smaller and see-through so letters stay readable.",
     "  kb.particles.set('snow', {",
-    "    max: 80 * amount, size: 3, colors: ['#FFFFFF', '#E6F1FF', '#CFE3FF'],",
+    "    max: 80 * amount, size: front ? 2.5 : 3,",
+    "    colors: front ? ['#B3FFFFFF', '#99E6F1FF', '#80CFE3FF'] : ['#FFFFFF', '#E6F1FF', '#CFE3FF'],",
     "    gravity: [3 * speed, 8 * speed], drag: 1.2, bounce: 0.05, life: 14, fade: true,",
-    "    bounds: 'kill', collideKeys: !!cfg('snow_keys'), touchForce: 2500, touchRadius: 45,",
-    "    rate: 5 * amount, rateX: 0, rateY: -6, rateW: size.width, rateH: 4, speed: 8",
+    "    bounds: 'wrap', collideKeys: !!cfg('snow_keys'), touchForce: 2500, touchRadius: 45,",
+    "    rate: 5 * amount, rateX: 0, rateY: 0, rateW: size.width, rateH: 4, speed: 8,",
+    "    layer: front ? 'overlay' : 'background'",
     "  });",
     "}",
     "",

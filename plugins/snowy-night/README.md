@@ -1,23 +1,23 @@
 # Snowy Night
 
 A Christmas skin with gentle animation: a midnight-blue sky, frosted-glass keys and warm gold lights. Snow drifts down
-behind the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh flies past now and then.
+over the keys, sparkles follow your finger, Enter bursts with gold, and a sleigh flies past now and then.
 
 | | |
 |---|---|
 | File | [`snowy-night.json`](snowy-night.json) ([raw download](snowy-night.json?raw=true)) |
 | id | `snowy.night.christmas` |
-| Version | 1.0 ([changelog](CHANGELOG.md)) |
+| Version | 1.1 ([changelog](CHANGELOG.md)) |
 | Permissions | **None** |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests. **Not yet tried on a phone**, so colors and animation speeds may need tuning. |
+| Status | Passes the mock tests. On a phone, the skin, sparkles and sleigh work; the snow fix in 1.1 is waiting to be tried. |
 
 ## What it does
 
 - **Skin:** a dark blue gradient sky with soft gold, ice-blue and red glows. Keys are frosted glass with white letters.
   Enter is gold, and the space bar shows ❄.
-- **Snow:** falls slowly *behind* the keys, so it never covers a letter. Flakes can land on the tops of keys, and your
-  finger pushes them aside.
+- **Snow:** falls slowly over the keys. The flakes are small and see-through so letters stay readable, and your finger
+  pushes them aside. You can move the snow behind the keys instead, or let it settle on the tops of keys.
 - **Sparkles:** small gold sparkles where your finger touches.
 - **Enter:** a burst of gold, white and red from the Enter key. Enter still works as normal.
 - **Sleigh:** a small pixel-art sleigh with a reindeer flies across the top of the keyboard every few minutes. It takes
@@ -33,7 +33,8 @@ In the mod's card under **Settings → Plugins and mods**:
 | Snow | Falling snow | on |
 | | How much snow (1–10) | 4 |
 | | Fall speed (1–10) | 4 |
-| | Snow lands on the keys | on |
+| | Snow position: in front of the keys (see-through) or behind them | in front |
+| | Snow settles on top of keys | off |
 | Sparkles | Sparkles where you touch | on |
 | | Sparkle color | gold |
 | | Gold burst on Enter | on |
@@ -58,12 +59,17 @@ see it again.
 None. The animations use the keyboard's built-in particle system, which follows your finger without telling the mod
 which key you pressed. The mod never reads what you type.
 
+## Why the snow sits in front of the keys
+
+The frosted-glass keys don't show what's drawn behind them, so snow behind the keys only shows in the thin gaps between
+keys. In front, the flakes are small and partly transparent. If they ever make letters hard to read, set **Snow position**
+to behind the keys.
+
 ## Things to check on a phone
 
 - Are the letters easy to read on the frosted keys, in daylight too?
-- Is the snow too fast, too slow, too much? Use the sliders, then tell me which values feel right so they can become
-  the defaults.
-- Does the Enter burst go up from the key? (The direction of particle angles is a guess from the docs.)
+- Is the snow visible, and is it too fast, too slow, too much? Use the sliders, then tell me which values feel right
+  so they can become the defaults.
 - Does the sleigh look like a sleigh?
 - Is the Script log in the plugin's card free of errors?
 
