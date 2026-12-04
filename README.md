@@ -9,8 +9,9 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 |---|---|---|---|
 | [Smart Markdown Lists](plugins/smart-markdown-lists/) | Enter continues bullets, checkboxes and numbered lists; indent/outdent buttons | `read_text` | [smart-markdown-lists.js](plugins/smart-markdown-lists/smart-markdown-lists.js?raw=true) |
 | [Snowy Night](plugins/snowy-night/) | Christmas skin: frosted keys on a midnight sky, falling snow, sparkles, a passing sleigh | none | [snowy-night.json](plugins/snowy-night/snowy-night.json?raw=true) |
+| [Clean Links](plugins/clean-links/) | Copy a link with tracking junk, get a "Paste clean link" chip; shortens Amazon links | `clipboard` | [clean-links.js](plugins/clean-links/clean-links.js?raw=true) |
 
-Status: both pass the mock tests and have been tested on a phone.
+Status: all pass the mock tests. Smart Markdown Lists and Snowy Night have been tested on a phone; Clean Links hasn't yet.
 
 ## Installing a plugin
 

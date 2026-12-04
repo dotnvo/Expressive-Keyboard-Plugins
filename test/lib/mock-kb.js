@@ -80,14 +80,30 @@ function loadMod(file, text, cur, opts) {
     on: function (e, f) { st.handlers[e] = f; },
     addButton: function (b) { st.buttons[b.id] = b; },
     removeButton: function (id) { delete st.buttons[id]; },
-    toast: function (s) { st.toasts.push(s); }
+    toast: function (s) { st.toasts.push(s); },
+    // Suggestion bar: st.suggestions is what's shown; st.pickSuggestion(i) taps one.
+    setSuggestions: function (words, onPick) { st.suggestions = words || []; st.onPick = onPick || null; },
+    // Like the real keyboard, writing the clipboard fires the "clipboard" event again.
+    copy: function (s) {
+      st.clipboard = s;
+      st.copies.push(s);
+      if (st.handlers.clipboard) st.handlers.clipboard(s);
+    },
+    // st.clock is the time in ms; tests move it forward.
+    util: { now: function () { return st.clock; } }
+  };
+  st.suggestions = []; st.onPick = null; st.clipboard = null; st.copies = []; st.clock = 1000000;
+  st.pickSuggestion = function (i) {
+    var w = st.suggestions[i || 0];
+    if (st.onPick) st.onPick(w, i || 0); else st.kb.commit(w);
   };
   var fakeConsole = { log: function () { st.log.push([].slice.call(arguments).join(" ")); } };
   // Timers don't run on their own: call st.runTimers() to fire the pending ones.
   var fakeSetTimeout = function (f) { st.timers.push(f); return st.timers.length; };
   st.runTimers = function () { var t = st.timers; st.timers = []; t.forEach(function (f) { f(); }); };
-  vm.runInNewContext(src, { kb: st.kb, console: fakeConsole, setTimeout: fakeSetTimeout, clearTimeout: function () {} },
-    { filename: file });
+  // st.context gives tests access to the plugin's own functions and variables.
+  st.context = { kb: st.kb, console: fakeConsole, setTimeout: fakeSetTimeout, clearTimeout: function () {} };
+  vm.runInNewContext(src, st.context, { filename: file });
 
   // Fire an event the way the keyboard would; returns the handler's result.
   st.fire = function (event, arg) { return st.handlers[event] ? st.handlers[event](arg) : undefined; };
