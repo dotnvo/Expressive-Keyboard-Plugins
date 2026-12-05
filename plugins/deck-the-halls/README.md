@@ -11,7 +11,7 @@ wreaths, with ornaments that sway and swing when you press space or Enter.
 | Version | 1.3 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (37 checks). **Not yet tried on a phone.** |
+| Status | Passes the mock tests (37 checks), and tested on a Samsung Galaxy S24 Ultra. |
 
 ## What moves
 

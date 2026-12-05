@@ -11,7 +11,7 @@ glows along the bottom, and a full moon hangs in the top corner.
 | Version | 1.0 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (47 checks). **Not yet tried on a phone.** |
+| Status | Passes the mock tests (47 checks), and tested on a Samsung Galaxy S24 Ultra. |
 
 ## Who's there
 

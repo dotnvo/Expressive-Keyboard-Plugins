@@ -9,7 +9,7 @@ Keep a list of the phrases you type a lot, like "On my way!" or your address, an
 | Version | 1.0 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (27 checks). **Not yet tried on a phone.** |
+| Status | Passes the mock tests (27 checks), and tested on a Samsung Galaxy S24 Ultra. |
 
 ## Using it
 
