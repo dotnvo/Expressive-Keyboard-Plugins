@@ -15,8 +15,7 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | [Quick Phrases](plugins/quick-phrases/) | A **Phrases** list under 🧩: keep the phrases you type a lot and type one with a tap | none | [quick-phrases.js](plugins/quick-phrases/quick-phrases.js?raw=true) |
 | [Plugin Installer](plugins/plugin-installer/) | An **Install plugins** list under 🧩 showing the plugins here you don't have yet; tap one to type its link into Import by link | none | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
 
-Status: all pass the mock tests. All but Deck the Halls, Hollow Holidays and Quick Phrases have been tested on a
-phone; Deck the Halls is partly tested, and the other two are new.
+Status: all pass the mock tests and have been tested on a phone.
 
 ## Installing a plugin
 
