@@ -2,7 +2,7 @@
 {
   "id": "plugin.installer",
   "name": "Plugin Installer",
-  "version": "1.6",
+  "version": "1.7",
   "description": "Lists the plugins in the Expressive Keyboard Plugins collection that you don't have yet. Open Import by link, tap 🧩 on the keyboard, then Install plugins, and tap a plugin: its link is typed into the box for you. Needs no permissions.",
   "icon": "🧩"
 }
@@ -34,7 +34,10 @@ var CATALOG = [
   { id: "hollow.holidays", name: "Hollow Holidays", icon: "🎃", version: "1.0",
     file: "hollow-holidays/hollow-holidays.json", permissions: [],
     about: "Creepy-cute Halloween-meets-Christmas skin: a skeleton in a Santa hat, bats, a spider, ghosts and snow." },
-  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.6",
+  { id: "quick.phrases", name: "Quick Phrases", icon: "💬", version: "1.0",
+    file: "quick-phrases/quick-phrases.js", permissions: [],
+    about: "Keep a list of phrases you type a lot and type one with a tap, from 🧩 → Phrases." },
+  { id: "plugin.installer", name: "Plugin Installer", icon: "🧩", version: "1.7",
     file: "plugin-installer/plugin-installer.js", permissions: [],
     about: "This plugin: lists the plugins in this collection and types their links for you." }
 ];

@@ -86,6 +86,8 @@ function loadMod(file, text, cur, opts) {
     openPanel: function (id) { st.panel = id || "keyboard"; },
     closePanel: function () { st.panel = "keyboard"; },
     refresh: function () {},
+    // The plugin's input box: st.prompts holds the open ones; st.answerPrompt(text) submits the last (null closes it).
+    prompt: function (o, cb) { st.prompts.push({ opts: o || {}, cb: cb }); },
     replaceAll: function (s) { st.text = s; st.cur = s.length; },
     // Keyboard settings; st.prefs.skin_plugin is the applied style (this plugin's own, if it has one).
     settings: { get: function (k) { return st.prefs[k]; }, set: function (k, v) { st.prefs[k] = v; return true; } },
@@ -102,7 +104,8 @@ function loadMod(file, text, cur, opts) {
     // st.clock is the time in ms; tests move it forward.
     util: { now: function () { return st.clock; } }
   };
-  st.panels = {}; st.panel = "keyboard"; st.mods = [];
+  st.panels = {}; st.panel = "keyboard"; st.mods = []; st.prompts = [];
+  st.answerPrompt = function (text) { var p = st.prompts.pop(); if (p && p.cb) p.cb(text); };
   st.prefs = { skin_plugin: manifest.skin ? manifest.id : "" };
   st.suggestions = []; st.onPick = null; st.clipboard = null; st.copies = []; st.clock = 1000000;
   st.pickSuggestion = function (i) {
