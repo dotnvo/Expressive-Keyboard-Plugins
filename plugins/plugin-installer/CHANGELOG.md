@@ -1,5 +1,9 @@
 # Changelog: Plugin Installer
 
+## 1.8 (2026-12-11)
+
+- Adds Paper Snow to the list.
+
 ## 1.7 (2026-12-05)
 
 - Adds Quick Phrases to the list.

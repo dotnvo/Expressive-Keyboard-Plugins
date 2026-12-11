@@ -37,7 +37,7 @@ function loadMod(file, text, cur, opts) {
 
   var st = { text: text || "", handlers: {}, buttons: {}, toasts: [], log: [], manifest: manifest,
     // Drawing, effects and sound are recorded so tests can inspect them.
-    systems: {}, emits: [], overlay: null, tones: [], timers: [] };
+    systems: {}, emits: [], overlay: null, background: null, tones: [], timers: [] };
   st.cur = (cur === null || cur === undefined) ? st.text.length : cur;
   var size = opts.size || { width: 400, height: 260 };
   var keys = opts.keys || [{ label: "enter", type: "enter", x: 330, y: 200, w: 66, h: 50, cx: 363, cy: 225 }];
@@ -56,6 +56,9 @@ function loadMod(file, text, cur, opts) {
     },
     overlay: function (els) { st.overlay = els; },
     clearOverlay: function () { st.overlay = null; },
+    // The layer under the keys.
+    background: function (els) { st.background = els; },
+    clearBackground: function () { st.background = null; },
     particles: {
       set: function (name, s) { st.systems[name] = s; },
       emit: function (name, e) {
