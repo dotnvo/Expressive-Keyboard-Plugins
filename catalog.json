@@ -60,6 +60,15 @@
       "about": "Quiet linocut-style Christmas skin: dark paper tiles with cream edges, snow caps on every key, slow snowfall."
     },
     {
+      "id": "paper.frontier",
+      "name": "Paper Frontier",
+      "icon": "🚀",
+      "version": "1.0",
+      "file": "paper-frontier/paper-frontier.json",
+      "permissions": [],
+      "about": "Linocut-style space skin to match Paper Snow: dark paper tiles with cream edges, drifting stars and a red planet in the space bar."
+    },
+    {
       "id": "quick.phrases",
       "name": "Quick Phrases",
       "icon": "💬",
