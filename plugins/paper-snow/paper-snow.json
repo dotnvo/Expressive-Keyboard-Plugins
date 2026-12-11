@@ -1,7 +1,7 @@
 {
   "id": "paper.snow.christmas",
   "name": "Paper Snow",
-  "version": "1.0",
+  "version": "1.1",
   "description": "A quiet Christmas skin in a linocut print style: near-black paper tiles with a thin cream edge and bold cream letters on warm charcoal, a brick-red Enter, and a soft snow cap on top of every key. Snow drifts down slowly, a handwritten letter shows faintly between the keys, and a red sun sets behind hatched hills in the space bar. Made to pair with the Paper Launcher home screen. Needs no permissions.",
   "icon": "❄️",
   "config": [
@@ -203,11 +203,7 @@
         "letterSpacing": 1.5
       },
       "space": {
-        "label": "PAPER SNOW",
-        "text": "#8F897E",
-        "fontScale": 0.5,
-        "fontWeight": 700,
-        "letterSpacing": 3
+        "label": ""
       },
       "enter": {
         "background": "#D3302A",

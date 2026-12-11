@@ -1,5 +1,9 @@
 # Changelog: Paper Snow
 
+## 1.1 (2026-12-11)
+
+- The space bar has no text: `PAPER SNOW` is gone.
+
 ## 1.0 (2026-12-11)
 
 First release.

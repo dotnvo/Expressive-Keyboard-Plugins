@@ -62,7 +62,6 @@ module.exports = function () {
 
   s.check("asks for no permissions", JSON.stringify(st.manifest.permissions || []), "[]");
   s.check("uses the default engine", st.manifest.scriptEngine, undefined);
-  s.check("version starts at 1.0", st.manifest.version, "1.0");
 
   // The static skin.
   s.check("paper grain background (pixels pattern)", skin.keyboard.background.pattern, "pixels");
@@ -75,7 +74,7 @@ module.exports = function () {
   s.check("bold sans labels", skin.keyboard.font + " " + skin.keys["*"].fontWeight, "sans 800");
   s.check("red Enter", skin.keys.enter.background, "#D3302A");
   s.check("tile inset matches the script", skin.keys["*"].inset, st.context.INSET);
-  s.check("space label fits the 12-character limit", skin.keys.space.label.length <= 12, true);
+  s.check("no text on the space bar", skin.keys.space.label, "");
   var skinText = JSON.stringify(skin).toUpperCase();
   s.check("no green anywhere in the skin", /#[0-9A-F]{0,2}(1D6440|4CB862|3BE36B)/.test(skinText), false);
 
@@ -134,14 +133,14 @@ module.exports = function () {
     });
   });
   s.check("scene stays inside the space bar's tile", inside, true);
-  // The label sits in the middle: the middle 40% of the bar, from its vertical centre up, stays clear.
+  // The middle of the bar stays open: the middle 40%, from its vertical centre up.
   var clear = sc.every(function (e) {
     return points(e).every(function (p) {
       var midX = p[0] > sp.x + sp.w * 0.3 && p[0] < sp.x + sp.w * 0.7;
       return !midX || p[1] > sp.cy + 3;
     });
   });
-  s.check("scene leaves the label clear", clear, true);
+  s.check("scene leaves the middle of the bar open", clear, true);
   s.check("scene off", scene(load({ scene: false })).length, 0);
 
   // The handwritten letter, under the keys. It's built one row per frame.

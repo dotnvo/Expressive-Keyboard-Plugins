@@ -1,5 +1,9 @@
 # Changelog: Plugin Installer
 
+## 1.9 (2026-12-11)
+
+- Lists Paper Snow 1.1.
+
 ## 1.8 (2026-12-11)
 
 - Adds Paper Snow to the list.

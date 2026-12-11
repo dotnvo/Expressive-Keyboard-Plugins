@@ -11,7 +11,7 @@ It's designed to pair with the Paper Launcher home screen: the same charcoal, cr
 |---|---|
 | File | [`paper-snow.json`](paper-snow.json) ([raw download](paper-snow.json?raw=true)) |
 | id | `paper.snow.christmas` |
-| Version | 1.0 ([changelog](CHANGELOG.md)) |
+| Version | 1.1 ([changelog](CHANGELOG.md)) |
 | Permissions | none |
 | Engine | Rhino (default) |
 | Status | Passes the mock tests (77 checks), not yet tested on a phone. |
@@ -24,7 +24,7 @@ Everything here is the skin itself, so it shows even with every setting below sw
 - **Keys:** near-black tiles (`#161514`) with a 1.5 dp cream border (`#E9E3D5`), 3 dp corners and no shadow. Labels are
   cream (`#EDE6D6`), bold sans, in capitals. Function keys have the same tile with dimmer labels.
 - **Enter:** a brick-red tile (`#D3302A`) with a cream border and icon.
-- **Space bar:** a small, quiet `PAPER SNOW`, letter-spaced.
+- **Space bar:** no text, just the tile (and the sunset, if it's on).
 - **Pop-ups, suggestions, the toolbar buttons and panels:** the same dark tiles with cream borders. The selected
   pop-up letter turns red.
 
@@ -40,7 +40,7 @@ Everything here is the skin itself, so it shows even with every setting below sw
 - **Handwritten letter:** rows of faint cursive loops behind the keys, showing only in the gaps, like the letter
   paper behind the launcher's tiles. They're not real words.
 - **Sunset in the space bar:** cream line art of a red half-sun with short rays, setting behind two hatched hills,
-  with a hatched round tree and two birds. It keeps to the bottom of the bar and its two ends, clear of the label.
+  with a hatched round tree and two birds. It keeps to the bottom of the bar and its two ends.
 - **Enter:** a small puff of a few snow flakes rises from the key. No glitter, confetti or sound.
 
 ## Settings
@@ -95,7 +95,6 @@ None.
   `kb.keys()` gives each key's cell, with the tile drawn 2.5 dp inside it.)
 - Are the top row's caps tall enough? They're kept below the keyboard's top edge, so if the top row starts right at
   the edge they'll be flatter than the others.
-- Does the space-bar label sit clear of the sun, the tree and the birds?
 - Can you see the handwritten letter between the keys, and is it faint enough?
 - Do the caps go away when the emoji panel opens and come back after?
 - Is the Script log in the plugin's card free of errors?
