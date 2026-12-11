@@ -69,6 +69,15 @@
       "about": "Linocut-style space skin to match Paper Snow: dark paper tiles with cream edges, drifting stars and a red planet in the space bar."
     },
     {
+      "id": "paper.grandline",
+      "name": "Paper Grand Line",
+      "icon": "🏴‍☠️",
+      "version": "1.0",
+      "file": "paper-grand-line/paper-grand-line.json",
+      "permissions": [],
+      "about": "Linocut-style pirate skin on aged parchment: a ship bobbing in the space bar, rolling waves, gulls and treasure from Enter."
+    },
+    {
       "id": "quick.phrases",
       "name": "Quick Phrases",
       "icon": "💬",
