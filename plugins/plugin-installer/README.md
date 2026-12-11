@@ -7,10 +7,10 @@ link is typed into the **Import by link** box for you. No more finding and copyi
 |---|---|
 | File | [`plugin-installer.js`](plugin-installer.js) ([raw download](plugin-installer.js?raw=true)) |
 | id | `plugin.installer` |
-| Version | 1.9 ([changelog](CHANGELOG.md)) |
-| Permissions | none |
+| Version | 2.0 ([changelog](CHANGELOG.md)) |
+| Permissions | `network`, to download the list (see below) |
 | Engine | Rhino (default) |
-| Status | Passes the mock tests (51 checks), and tested on a Samsung Galaxy S24 Ultra. |
+| Status | Passes the mock tests (87 checks). Version 2.0 is not yet tested on a phone (1.x was, on a Samsung Galaxy S24 Ultra). |
 
 ## Installing a plugin with it
 
@@ -37,9 +37,15 @@ Every plugin in this collection so far has a script, so all of them are detected
 
 ## Where the list comes from
 
-The list is built into the plugin, so it needs no network permission. When a plugin is added to the collection or
-updated, the list is updated too and this plugin's version goes up, so **Check plugin updates** brings in the new list.
-A new plugin therefore shows up after you update the Plugin Installer.
+The list is [`catalog.json`](../../catalog.json) in this repo, downloaded from GitHub when you open **Install
+plugins**. A new or updated plugin shows up as soon as it's in that file, without an update to the Plugin Installer
+itself. (GitHub caches the file for about 5 minutes, so a change can take that long to appear.)
+
+- It downloads the list when you open it, at most once every 10 minutes. **Refresh the list** at the bottom
+  downloads it again straight away.
+- It keeps the last list it downloaded. With no connection, it shows that one, with a note saying so.
+- It only accepts entries that point at a plugin file in this repo's `plugins/` folder, so the list can't make it
+  type any other link.
 
 ## Install
 
@@ -50,15 +56,23 @@ Install by link, so the app can update it (and its list) for you later.
    ```
    https://github.com/dotnvo/Expressive-Keyboard-Plugins/blob/main/plugins/plugin-installer/plugin-installer.js
    ```
-3. Review it (no permissions) and enable the mod.
+3. Review it (it asks for `network`; see below) and enable the mod.
 
 ## Permissions
 
-None. Typing into the box needs no permission, and checking which plugins are running doesn't either.
+- `network`: to download the list. It's one request, for
+  `https://raw.githubusercontent.com/dotnvo/Expressive-Keyboard-Plugins/main/catalog.json`, made only while the list
+  is open. Nothing is sent with it: not your text, not which plugins you have. As with any download, GitHub
+  sees your IP address.
+
+Typing into the box needs no permission, and checking which plugins are running doesn't either.
+
+Updating from 1.x adds the `network` permission, so the app asks you to approve it.
 
 ## Things to check on a phone
 
-- Does **Install plugins** appear under 🧩, and does it open the list?
+- Does **Install plugins** appear under 🧩, and does it download and show the list?
+- With the phone offline, does it show the last list, with the note?
 - With **Import by link** open, does tapping **Type link** fill the box, and does **Download** then work?
 - Does a second install replace the previous link in the box instead of adding to it?
 - Are plugins you have installed and switched on hidden?

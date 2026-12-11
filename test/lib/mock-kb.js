@@ -104,10 +104,24 @@ function loadMod(file, text, cur, opts) {
       st.copies.push(s);
       if (st.handlers.clipboard) st.handlers.clipboard(s);
     },
+    // Network: requests wait in st.requests until the test answers one with st.respond(err, res).
+    http: function (o, cb) { st.requests.push({ opts: o, cb: cb }); },
+    // The mod's storage, as JSON like the real one; opts.storage preloads it.
+    storage: {
+      get: function (k, def) { return k in st.store ? JSON.parse(st.store[k]) : (def === undefined ? null : def); },
+      set: function (k, v) { st.store[k] = JSON.stringify(v); },
+      remove: function (k) { delete st.store[k]; },
+      keys: function () { return Object.keys(st.store); },
+      clear: function () { st.store = {}; }
+    },
     // st.clock is the time in ms; tests move it forward.
     util: { now: function () { return st.clock; } }
   };
   st.panels = {}; st.panel = "keyboard"; st.mods = []; st.prompts = [];
+  st.requests = []; st.store = {};
+  Object.keys(opts.storage || {}).forEach(function (k) { st.store[k] = JSON.stringify(opts.storage[k]); });
+  // Answers the oldest waiting request.
+  st.respond = function (err, res) { var r = st.requests.shift(); if (r) r.cb(err, res); };
   st.answerPrompt = function (text) { var p = st.prompts.pop(); if (p && p.cb) p.cb(text); };
   st.prefs = { skin_plugin: manifest.skin ? manifest.id : "" };
   st.suggestions = []; st.onPick = null; st.clipboard = null; st.copies = []; st.clock = 1000000;

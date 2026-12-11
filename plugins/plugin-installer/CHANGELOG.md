@@ -1,5 +1,12 @@
 # Changelog: Plugin Installer
 
+## 2.0 (2026-12-11)
+
+- The list now comes from `catalog.json` in the repo, downloaded when you open **Install plugins**, so new and
+  updated plugins show up without an update to the Plugin Installer. Needs the `network` permission for that.
+- Keeps the last list downloaded, for when there's no connection.
+- New **Refresh the list** button.
+
 ## 1.9 (2026-12-11)
 
 - Lists Paper Snow 1.1.

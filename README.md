@@ -14,7 +14,7 @@ keyboard. This is an unofficial, community collection: it is not part of the Exp
 | [Paper Snow](plugins/paper-snow/) | Quiet linocut-style Christmas skin to pair with Paper Launcher: dark paper tiles with cream edges, a snow cap on every key, slow sparse snowfall, a red sunset in the space bar | none | [paper-snow.json](plugins/paper-snow/paper-snow.json?raw=true) |
 | [Clean Links](plugins/clean-links/) | Copy a link with tracking junk, get a "Paste clean link" chip; shortens Amazon links | `clipboard` | [clean-links.js](plugins/clean-links/clean-links.js?raw=true) |
 | [Quick Phrases](plugins/quick-phrases/) | A **Phrases** list under 🧩: keep the phrases you type a lot and type one with a tap | none | [quick-phrases.js](plugins/quick-phrases/quick-phrases.js?raw=true) |
-| [Plugin Installer](plugins/plugin-installer/) | An **Install plugins** list under 🧩 showing the plugins here you don't have yet; tap one to type its link into Import by link | none | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
+| [Plugin Installer](plugins/plugin-installer/) | An **Install plugins** list under 🧩 showing the plugins here you don't have yet; tap one to type its link into Import by link | `network` | [plugin-installer.js](plugins/plugin-installer/plugin-installer.js?raw=true) |
 
 Status: all pass the mock tests and have been tested on a phone.
 
@@ -48,6 +48,7 @@ plugins/<name>/        one folder per plugin
   README.md            install steps, settings, permissions, known issues
   CHANGELOG.md
   screenshots/
+catalog.json           the list of plugins the Plugin Installer downloads
 docs/PLUGINS-EN.md     unofficial English translation of the plugin API guide
 test/                  manifest checks and tests that run mods against a fake `kb` object
 ```
@@ -77,8 +78,9 @@ Conventions in this repo:
    `test/plugins/<name>.test.js` (see the existing ones). `test/lib/mock-kb.js` is the fake `kb`: add any `kb` calls
    your plugin needs to it.
 3. Add a row to the table above.
-4. Add it to `CATALOG` in [plugin-installer.js](plugins/plugin-installer/plugin-installer.js) and bump the installer's
-   version. Do the same when a plugin's version or permissions change. The tests fail until the list matches the repo.
+4. Add it to [catalog.json](catalog.json), the list the [Plugin Installer](plugins/plugin-installer/) downloads.
+   When a plugin's version, name or permissions change, change them there too. The tests fail until the list matches
+   the repo. The Plugin Installer itself doesn't need a new version for this.
 5. Run the tests.
 
 ## Tests
